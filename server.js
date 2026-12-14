@@ -30,6 +30,31 @@ const server = http.createServer((req, res) => {
     res.end();
     return;
   }
+  const redirects = {
+    '/guides': '/blogs/',
+    '/guides/': '/blogs/',
+    '/guides/index.html': '/blogs/',
+    '/guides/west-bengal-stamp-duty-guide.html': '/blogs/west-bengal-stamp-duty-registration-charges-2026/',
+    '/guides/stamp-duty-calculation-kolkata.html': '/blogs/kolkata-stamp-duty-2026/',
+    '/guides/circle-rates-west-bengal.html': '/blogs/west-bengal-circle-rates-guide/',
+    '/guides/igr-west-bengal-portal-tutorial.html': '/blogs/igr-west-bengal-portal-tutorial/',
+    '/guides/west-bengal-land-market-value-guide.html': '/blogs/west-bengal-land-market-value-guide/',
+    '/delhi/circle-rate-vs-transaction-value-delhi-2026': '/blogs/circle-rate-vs-transaction-value-delhi-2026/',
+    '/delhi/circle-rate-vs-transaction-value-delhi-2026/': '/blogs/circle-rate-vs-transaction-value-delhi-2026/',
+    '/blogs/maharashtra-stamp-duty-calculator-2026': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/maharashtra-stamp-duty-calculator-2026/': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/stamp-duty-pune-thane-navi-mumbai-2026': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/stamp-duty-pune-thane-navi-mumbai-2026/': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/thane-stamp-duty-registration-guide-2026': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/thane-stamp-duty-registration-guide-2026/': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/maharashtra-stamp-duty-registration-charges-2026': '/blogs/maharashtra-stamp-duty-guide-2026/',
+    '/blogs/maharashtra-stamp-duty-registration-charges-2026/': '/blogs/maharashtra-stamp-duty-guide-2026/'
+  };
+  if (redirects[reqPath]) {
+    res.writeHead(301, { 'Location': redirects[reqPath] });
+    res.end();
+    return;
+  }
   if (reqPath === '/chennai' || reqPath.startsWith('/chennai/') || reqPath === '/bangalore' || reqPath.startsWith('/bangalore/')) {
     res.writeHead(410, { 'Content-Type': 'text/plain; charset=UTF-8' });
     res.end('410 Gone: This regional calculator has been permanently retired.');

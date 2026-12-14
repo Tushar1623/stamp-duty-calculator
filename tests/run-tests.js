@@ -6,6 +6,7 @@
 const { runWestBengalTests } = require('./west-bengal.test.js');
 const { runDelhiTests } = require('./delhi.test.js');
 const { runMaharashtraTests } = require('./maharashtra.test.js');
+const { runPlaceholderContactTests } = require('./no-placeholder-contacts.test.js');
 
 console.log('================================================================');
 console.log(' StampDutyCalc.in - Multi-Jurisdiction Engine Test Suite');
@@ -22,6 +23,8 @@ try {
   runDelhiTests();
   console.log('');
   runMaharashtraTests();
+  console.log('');
+  runPlaceholderContactTests();
   console.log('\n================================================================');
   console.log(' ALL TESTS PASSED SUCCESSFULLY! (0 Failures)');
   console.log('================================================================');

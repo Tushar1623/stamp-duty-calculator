@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <!-- Core Regional Calculators -->
   <url>
     <loc>https://stampdutycalc.in/</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://stampdutycalc.in/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://stampdutycalc.in/bn/west-bengal-jomi-registry-khoroch-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stampdutycalc.in/" />
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -21,26 +26,6 @@
   <url>
     <loc>https://stampdutycalc.in/blogs/</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stampdutycalc.in/guides/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stampdutycalc.in/guides/west-bengal-stamp-duty-guide.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stampdutycalc.in/guides/stamp-duty-calculation-kolkata.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stampdutycalc.in/guides/circle-rates-west-bengal.html</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
@@ -97,6 +82,10 @@
   </url>
   <url>
     <loc>https://stampdutycalc.in/blogs/gift-deed-stamp-duty-west-bengal-2026/</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://stampdutycalc.in/blogs/gift-deed-stamp-duty-west-bengal-2026/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://stampdutycalc.in/bn/danpatra-dolil-khoroch-west-bengal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stampdutycalc.in/blogs/gift-deed-stamp-duty-west-bengal-2026/" />
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -107,16 +96,6 @@
   </url>
   <url>
     <loc>https://stampdutycalc.in/blogs/maharashtra-ready-reckoner-rate-2026-27/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stampdutycalc.in/blogs/maharashtra-stamp-duty-registration-charges-2026/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stampdutycalc.in/blogs/maharashtra-stamp-duty-calculator-2026/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -141,11 +120,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://stampdutycalc.in/blogs/stamp-duty-pune-thane-navi-mumbai-2026/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://stampdutycalc.in/blogs/wb-igr-market-value-e-assessment-2026/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -157,6 +131,112 @@
   </url>
   <url>
     <loc>https://stampdutycalc.in/blogs/women-stamp-duty-rebate-maharashtra-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Delhi NCR In-Depth Guides -->
+  <url>
+    <loc>https://stampdutycalc.in/delhi/buying-in-ncr-delhi-vs-gurugram-vs-noida-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/blogs/circle-rate-vs-transaction-value-delhi-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/delhi/mcd-vs-ndmc-vs-cantonment-delhi-stamp-duty-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/delhi/women-property-registration-delhi-stamp-duty-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/delhi/section-80c-tax-deductions-delhi-stamp-duty-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/maharashtra/maharashtra-stamp-duty-guide-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/maharashtra/thane-stamp-duty-registration-guide-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/blogs/igr-west-bengal-portal-tutorial/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/blogs/west-bengal-land-market-value-guide/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/blogs/maharashtra-stamp-duty-guide-2026/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/blogs/west-bengal-circle-rates-guide/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/bn/west-bengal-jomi-registry-khoroch-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://stampdutycalc.in/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://stampdutycalc.in/bn/west-bengal-jomi-registry-khoroch-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stampdutycalc.in/" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/bn/danpatra-dolil-khoroch-west-bengal/</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://stampdutycalc.in/blogs/gift-deed-stamp-duty-west-bengal-2026/" />
+    <xhtml:link rel="alternate" hreflang="bn-IN" href="https://stampdutycalc.in/bn/danpatra-dolil-khoroch-west-bengal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stampdutycalc.in/blogs/gift-deed-stamp-duty-west-bengal-2026/" />
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/stamp-duty-registration-charges-pune/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/stamp-duty-registration-charges-new-town-salt-lake/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/uttar-pradesh-stamp-duty-calculator-igrsup/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/karnataka-stamp-duty-calculator-kaveri-2/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stampdutycalc.in/tamil-nadu-stamp-duty-calculator-tnreginet/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

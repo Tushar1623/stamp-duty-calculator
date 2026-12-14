@@ -43,10 +43,13 @@ public_html/
 │   │   └── style.css            # Master Design System & Scoped Regional Styles
 │   ├── js/
 │   │   ├── common.js            # Shared Utilities (Formatting, Modals, Accordions, Share)
+│   │   ├── config/
+│   │   │   └── contacts.js      # Centralized WhatsApp & Contact Configuration
 │   │   └── calculators/
 │   │       ├── west-bengal.js   # Unified West Bengal Calculation & UI Module
 │   │       ├── maharashtra.js   # Unified Maharashtra Calculation & UI Module
-│   │       └── delhi.js         # Unified Delhi Calculation & UI Module
+│   │       ├── delhi.js         # Unified Delhi Calculation & UI Module
+│   │       └── regional-widgets.js # Embedded City, Gift, /bn/, UP, KA & TN Calculators
 │   └── images/                  # Favicons, Touch & Android App Icons
 │
 ├── guides/                      # Comprehensive Real Estate Guides Hub

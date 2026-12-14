@@ -15,24 +15,29 @@
   // --- 1. RATES DATA ---
 /**
  * Maharashtra Stamp Duty Calculator - Rates and Statutory Slabs Configuration
- * Rates as per Maharashtra Stamp Act & IGR Maharashtra Annual Statement of Rates (ASR) 2025-2026.
+ * Rates as per Maharashtra Stamp Act & IGR Maharashtra Annual Statement of Rates (ASR) FY 2026-27.
  */
 
 // Registration Fee Formula:
-// - Up to ₹30 Lakhs: 1% of Market Value
-// - Above ₹30 Lakhs: Flat ₹30,000 maximum cap under Maharashtra Stamp Rules
+// Verified against Registration Act, 1908 (Maharashtra Registration Fee Table) and igrmaharashtra.gov.in on 2026-12-06:
+// - Up to ₹30 Lakhs: 1% of Market Value / Consideration (whichever is higher)
+// - Above ₹30 Lakhs: Flat ₹30,000 maximum cap
 function getRegFee(val) {
   if (!val || val <= 0) return 0;
   return val > 3000000 ? 30000 : Math.ceil(val * 0.01);
 }
 
 // Rates Lookup Table:
+// Verified against Maharashtra Stamp Act, 1958 (Schedule I, Article 25 & Section 149A Metro Cess)
+// and IGR Maharashtra (https://igrmaharashtra.gov.in) on 2026-12-06:
 // Returns { base, metro, lbt } rates as decimals
 function getRates(area, gender, zone) {
-  const female = (gender === 'female'); // Sole female owner gets 1% rebate on base rate
+  const female = (gender === 'female'); // Sole female owner gets 1% rebate on base rate (residential)
 
-  // Navi Mumbai (NMMC/CIDCO) & Thane (TMC): 5% base (4% female) + 1% Metro Cess + 1% LBT = 7% (6% female)
-  if (area === 'navi-mumbai' || area === 'thane') {
+  // Metro-project Municipal Corporations with LBT:
+  // Navi Mumbai (NMMC/CIDCO), Thane (TMC), Pune (PMC/PCMC), Nagpur (NMC):
+  // 5% base (4% female) + 1% Metro Cess + 1% LBT = 7% (6% female)
+  if (area === 'navi-mumbai' || area === 'thane' || area === 'pune' || area === 'nagpur') {
     return {
       base: female ? 0.04 : 0.05,
       metro: 0.01,
@@ -49,14 +54,14 @@ function getRates(area, gender, zone) {
     };
   }
 
-  // Other Districts (Pune, Nagpur, Nashik, etc.):
-  // Urban / Corp: 7% (6% female)
-  // Municipal Council: 6% (5% female)
-  // Rural / Gram Panchayat: 5% (4% female)
+  // Other Districts (without Metro Cess) — Schedule I, Article 25(b):
+  // Urban / Non-Metro Municipal Corp: 5% (4% female)
+  // Municipal Council / Cantonment: 4% (3% female)
+  // Rural / Gram Panchayat: 3% (2% female)
   const zoneRateMap = {
-    urban:       female ? 0.06 : 0.07,
-    mun_council: female ? 0.05 : 0.06,
-    rural:       female ? 0.04 : 0.05,
+    urban:       female ? 0.04 : 0.05,
+    mun_council: female ? 0.03 : 0.04,
+    rural:       female ? 0.02 : 0.03,
   };
 
   return {
@@ -67,6 +72,31 @@ function getRates(area, gender, zone) {
 }
 
 // Deeds Configuration
+// Verified against Maharashtra Stamp Act, 1958, Schedule I, Article 34 (as amended by Maharashtra Act No. 59 of 2017)
+// and IGR Maharashtra (https://igrmaharashtra.gov.in) on 2026-12-06:
+// - Second Proviso (close_res): Residential/agricultural property gifted to spouse, son, daughter, grandson, granddaughter, or wife of a deceased son = ₹200 flat.
+// - First Proviso (family_other): Gift to brother, sister, parent, or other lineal ascendant/descendant, or commercial/non-residential property to family = 3% of market value.
+// - Non-relative (gift_other): Standard conveyance rate under Article 25.
+// - Registration Fee: 1% of market value, capped at ₹30,000 above ₹30 Lakhs (applicability on ₹200 gifts: verified: false).
+const MH_GIFT_CONFIG = {
+  immediateFamilyFlatDuty: { amount: 200, verified: true, source: 'Maharashtra Stamp Act, 1958, Sch. I, Art. 34, Second Proviso' },
+  familyReducedRate: { rate: 0.03, verified: true, source: 'Maharashtra Stamp Act, 1958, Sch. I, Art. 34, First Proviso' },
+  registrationFee: {
+    rate: 0.01,
+    cap: 30000,
+    applyToFlat200Gift: true,
+    verified: false,
+    note: 'Confirm registration fee on ₹200 family gifts against igrmaharashtra.gov.in Registration Fee Table PDF or with the Sub-Registrar.'
+  },
+  metroCessOnGift: {
+    rate: 0.01,
+    applyToFlat200Gift: false,
+    applyTo3PctGift: false,
+    verified: false,
+    note: 'Confirm Metro Cess / LBT applicability on gift deeds with the Sub-Registrar before paying.'
+  }
+};
+
 const DEED = {
   sale: {
     stampFn: (v, r) => Math.round(v * (r.base + r.metro + r.lbt)),
@@ -74,8 +104,20 @@ const DEED = {
     regLabel: '1% (cap ₹30k)'
   },
   gift_relative: {
-    stampFn: (v) => Math.round(v * 0.02),
-    regFn: getRegFee,
+    stampFn: (v, r, giftCategory) => {
+      if (giftCategory === 'family_other') {
+        const base = Math.round(v * MH_GIFT_CONFIG.familyReducedRate.rate);
+        const cess = MH_GIFT_CONFIG.metroCessOnGift.applyTo3PctGift ? Math.round(v * (r.metro + r.lbt)) : 0;
+        return base + cess;
+      }
+      const flat = MH_GIFT_CONFIG.immediateFamilyFlatDuty.amount;
+      const cess = MH_GIFT_CONFIG.metroCessOnGift.applyToFlat200Gift ? Math.round(v * MH_GIFT_CONFIG.metroCessOnGift.rate) : 0;
+      return flat + cess;
+    },
+    regFn: (v, giftCategory) => {
+      if (giftCategory !== 'family_other' && !MH_GIFT_CONFIG.registrationFee.applyToFlat200Gift) return 200;
+      return getRegFee(v);
+    },
     regLabel: '1% (cap ₹30k)'
   },
   gift_other: {
@@ -94,7 +136,8 @@ const DEED = {
 window.MH_RATES = {
   getRegFee,
   getRates,
-  DEED
+  DEED,
+  GIFT_CONFIG: MH_GIFT_CONFIG
 };
 
 
@@ -107,7 +150,7 @@ window.MH_RATES = {
 const T = {
   en: {
     headerCta: "Calculate Now ↓",
-    heroBadge: "Maharashtra · 2025-2026 · Current Rates",
+    heroBadge: "Maharashtra · FY 2026-27 · Current Rates",
     heroH1: 'Calculate <em>Stamp Duty</em><br>&amp; Registration in Maharashtra',
     heroSub: "Instant, accurate calculations — Navi Mumbai, Thane, Mumbai City, Suburban &amp; all districts.",
     pill1: "✓ Metro Cess &amp; LBT Included",
@@ -120,7 +163,7 @@ const T = {
     labelZone: "Property Zone",
     labelDeed: "Deed Type",
     optDeedSale: "Sale / Transfer Deed",
-    optDeedGiftRel: "Gift Deed — Blood Relative",
+    optDeedGiftRel: "Gift Deed — Family Member (Art. 34)",
     optDeedGiftOther: "Gift Deed — Non-Relative",
     optDeedPoa: "Power of Attorney (General)",
     mvToggleTitle: "Agreement Value lower than Ready Reckoner?",
@@ -146,14 +189,14 @@ const T = {
     genderJoint: "Joint (M+F)",
     genderRebateTag: "−1%",
     genderRebateText: "Female sole-owner rebate: 1% off base stamp duty. Joint (male+female) buyers attract standard male rates.",
-    noteBox: "<b>Note:</b> This estimate is based on Maharashtra government rates for 2025-2026. Final amount is determined by the Sub-Registrar's office based on IGR Maharashtra Ready Reckoner rates, property category, and applicable exemptions. Verify at igrmaharashtra.gov.in.",
+    noteBox: "<b>Note:</b> This estimate is based on Maharashtra government rates for FY 2026-27. Final amount is determined by the Sub-Registrar's office based on IGR Maharashtra Ready Reckoner rates, property category, and applicable exemptions. Verify at igrmaharashtra.gov.in.",
     copyBtn: "📋 Copy Result",
     shareBtn: "↗ Share",
     resetBtn: "↩ New Calc",
     leadTitle: "Need a Free Property Valuation?",
     leadDesc: "Talk to a registered valuer for your area. Ready Reckoner rates, fair market value &amp; registration guidance — free consultation.",
     floatCalcBtn: "⚡ Calculate",
-    footerLine1: 'Rates as per <b>Maharashtra Stamp Act &amp; IGR Maharashtra ASR 2025-2026</b>. For official Ready Reckoner rates, visit <a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a>',
+    footerLine1: 'Rates as per <b>Maharashtra Stamp Act &amp; IGR Maharashtra ASR FY 2026-27</b>. For official Ready Reckoner rates, visit <a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a>',
     footerLine2: '© 2026 StampDutyCalc.in · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/disclaimer.html">Disclaimer</a> · Not legal advice',
     numCrore: "Crore",
     numLakh: "Lakh",
@@ -161,14 +204,14 @@ const T = {
     numPrefix: "= ₹ ",
     deedLabel: {
       sale: "Sale Deed",
-      gift_relative: "Gift Deed (Blood Relative)",
+      gift_relative: "Gift Deed (Family — Article 34)",
       gift_other: "Gift Deed (Non-Relative)",
       poa: "Power of Attorney"
     },
     deedNote: {
       sale: null,
-      gift_relative: "⚠️ Gift to blood relative: Stamp duty is 2% flat — no cess applies. Registration fee is 1% (capped ₹30,000). Eligible relatives: spouse, parent, child, sibling, grandchild.",
-      gift_other: "📋 Gift to non-relative: Standard stamp duty rates apply (same as Sale Deed).",
+      gift_relative: "📋 Article 34 (Maharashtra Stamp Act): Residential/agricultural gift to spouse, son, daughter, grandchild or deceased son's wife = ₹200 flat. Gift to parent, sibling, or commercial property to family = 3%. Registration fee: 1% (capped at ₹30,000 above ₹30 Lakhs).",
+      gift_other: "📋 Gift to non-relative: Standard conveyance stamp duty rates apply (same as Sale Deed). Registration fee: 1% (capped at ₹30,000 above ₹30 Lakhs).",
       poa: "📋 General POA: stamp duty ₹500 flat + registration ₹200 flat. Property value is for reference only."
     },
     copied: "✓ Copied!",
@@ -186,7 +229,7 @@ const T = {
   },
   mr: {
     headerCta: "आता मोजा ↓",
-    heroBadge: "महाराष्ट्र · 2025-2026 · सद्य दर",
+    heroBadge: "महाराष्ट्र · FY 2026-27 · सद्य दर",
     heroH1: 'महाराष्ट्रात <em>मुद्रांक शुल्क</em><br>आणि नोंदणी मोजा',
     heroSub: "तात्काळ, अचूक गणना — नवी मुंबई, ठाणे, मुंबई शहर, उपनगर आणि सर्व जिल्हे.",
     pill1: "✓ मेट्रो उपकर आणि LBT समाविष्ट",
@@ -225,14 +268,14 @@ const T = {
     genderJoint: "संयुक्त (पु+म)",
     genderRebateTag: "−1%",
     genderRebateText: "महिला एकमेव मालकीण सूट: मूळ मुद्रांक शुल्कावर 1% सूट. संयुक्त (पुरुष+महिला) नोंदणीवर सामान्य दर लागतो.",
-    noteBox: "<b>नोंद:</b> हा 2025-2026 च्या महाराष्ट्र सरकारच्या दरांवर आधारित अंदाज आहे. अंतिम रक्कम उप-निबंधक कार्यालयाद्वारे IGR महाराष्ट्र रेडी रेकनर दरांनुसार ठरवली जाते. igrmaharashtra.gov.in वर तपासा.",
+    noteBox: "<b>नोंद:</b> हा FY 2026-27 च्या महाराष्ट्र सरकारच्या दरांवर आधारित अंदाज आहे. अंतिम रक्कम उप-निबंधक कार्यालयाद्वारे IGR महाराष्ट्र रेडी रेकनर दरांनुसार ठरवली जाते. igrmaharashtra.gov.in वर तपासा.",
     copyBtn: "📋 निकाल कॉपी करा",
     shareBtn: "↗ शेअर करा",
     resetBtn: "↩ नवीन गणना",
     leadTitle: "मोफत मालमत्ता मूल्यांकन हवे आहे का?",
     leadDesc: "तुमच्या क्षेत्रातील नोंदणीकृत मूल्यांकनकाराशी बोला. रेडी रेकनर दर, बाजार मूल्य आणि नोंदणी मार्गदर्शन — मोफत सल्लामसलत.",
     floatCalcBtn: "⚡ मोजा",
-    footerLine1: 'दर <b>महाराष्ट्र मुद्रांक कायदा आणि IGR महाराष्ट्र ASR 2025-2026</b> नुसार. अधिकृत रेडी रेकनर दरांसाठी <a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a> पहा',
+    footerLine1: 'दर <b>महाराष्ट्र मुद्रांक कायदा आणि IGR महाराष्ट्र ASR FY 2026-27</b> नुसार. अधिकृत रेडी रेकनर दरांसाठी <a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a> पहा',
     footerLine2: '© 2026 StampDutyCalc.in · <a href="/privacy-policy.html">गोपनीयता</a> · <a href="/disclaimer.html">अस्वीकरण</a> · कायदेशीर सल्ला नाही',
     numCrore: "कोटी",
     numLakh: "लाख",
@@ -240,14 +283,14 @@ const T = {
     numPrefix: "= ₹ ",
     deedLabel: {
       sale: "विक्री दस्तऐवज",
-      gift_relative: "दान दस्तऐवज (रक्ताचे नातेवाईक)",
+      gift_relative: "दान दस्तऐवज (कुटुंब — कलम ३४)",
       gift_other: "दान दस्तऐवज (अनात्मीय)",
       poa: "पॉवर ऑफ अटर्नी"
     },
     deedNote: {
       sale: null,
-      gift_relative: "⚠️ रक्ताच्या नातेवाईकाला दान: मुद्रांक शुल्क 2% (निश्चित) — कोणताही उपकर नाही. नोंदणी शुल्क 1% (जास्तीत जास्त ₹30,000). पात्र नातेवाईक: पती/पत्नी, पालक, मुले, भाऊ-बहीण, नातवंडे.",
-      gift_other: "📋 अनात्मीयाला दान: विक्री दस्तऐवजासारखेच सामान्य दर लागतात.",
+      gift_relative: "📋 कलम ३४ (महाराष्ट्र मुद्रांक कायदा): पती/पत्नी, मुलगा, मुलगी, नातू/नात किंवा मृत मुलाच्या पत्नीला निवासी/शेतजमीन दान = ₹200 (निश्चित). पालक, भाऊ/बहीण किंवा व्यावसायिक मालमत्ता = 3%. नोंदणी शुल्क: 1% (₹30 लाखांवर कमाल ₹30,000).",
+      gift_other: "📋 अनात्मीयाला दान: विक्री दस्तऐवजासारखेच सामान्य दर लागतात. नोंदणी शुल्क: 1% (कमाल ₹30,000).",
       poa: "📋 सामान्य POA: मुद्रांक शुल्क ₹500 (निश्चित) + नोंदणी ₹200 (निश्चित)."
     },
     copied: "✓ कॉपी झाले!",
@@ -309,7 +352,7 @@ window.MH_I18N = {
    * @returns {Object} Computed results breakdown
    */
   function computeStampDuty(params) {
-    const { val, area, gender, zone, deed } = params;
+    const { val, area, gender, zone, deed, giftCategory } = params;
 
     const ratesConfig = window.MH_RATES || {};
     const DEED = ratesConfig.DEED;
@@ -319,6 +362,7 @@ window.MH_I18N = {
     const isPOA = (deed === 'poa');
     const isGiftR = (deed === 'gift_relative');
     const isStd = (!isPOA && !isGiftR);
+    const resolvedGiftCat = giftCategory || 'close_res';
 
     const rates = getRates(area, gender, zone);
     const totalRate = rates.base + rates.metro + rates.lbt;
@@ -329,9 +373,10 @@ window.MH_I18N = {
     const metroAmt    = isStd ? Math.ceil(val * rates.metro) : 0;
     const lbtAmt      = isStd ? Math.ceil(val * rates.lbt) : 0;
 
-    const rawDuty = cfg.stampFn(val, rates);
-    const reg     = cfg.regFn(val);
+    const rawDuty = cfg.stampFn(val, rates, resolvedGiftCat);
+    const reg     = cfg.regFn(val, resolvedGiftCat);
     const total   = rawDuty + reg;
+    const giftBadge = resolvedGiftCat === 'family_other' ? '3%' : '₹200';
 
     // Rebate calculations: Sole female owners receive 1% rebate on base duty
     const showRebateRow = (gender === 'female') && isStd && !isPOA;
@@ -340,7 +385,7 @@ window.MH_I18N = {
     // Region applicability flags
     const showMR  = isStd && rates.metro > 0;
     const showLBT = isStd && rates.lbt > 0;
-    const isMMR   = (area === 'navi-mumbai' || area === 'thane' || area === 'mumbai-city' || area === 'mumbai-suburban');
+    const isMMR   = (area === 'navi-mumbai' || area === 'thane' || area === 'mumbai-city' || area === 'mumbai-suburban' || area === 'pune' || area === 'nagpur');
 
     return {
       val,
@@ -364,6 +409,7 @@ window.MH_I18N = {
       showLBT,
       isPOA,
       isGiftR,
+      giftBadge,
       isStd,
       isMMR
     };
@@ -547,6 +593,10 @@ window.MH_I18N = {
     if (!deedEl || !noteEl) return;
 
     const deed = deedEl.value;
+    const giftWrap = g('giftCategoryWrap');
+    if (giftWrap) {
+      giftWrap.style.display = (deed === 'gift_relative') ? 'block' : 'none';
+    }
     const i18n = window.MH_I18N || {};
     const t = i18n.T ? i18n.T[currentLang] : null;
     const note = t && t.deedNote ? t.deedNote[deed] : null;
@@ -622,6 +672,7 @@ window.MH_I18N = {
 
     const area = g('areaSelect') ? g('areaSelect').value : '';
     const deed = g('deedType') ? g('deedType').value : 'sale';
+    const giftCategory = g('giftCategory') ? g('giftCategory').value : 'close_res';
 
     // Compute via core engine
     const res = window.MH_CALCULATOR.computeStampDuty({
@@ -629,7 +680,8 @@ window.MH_I18N = {
       area,
       gender: currentGender,
       zone: currentZone,
-      deed
+      deed,
+      giftCategory
     });
 
     const i18n = window.MH_I18N || {};
@@ -657,7 +709,7 @@ window.MH_I18N = {
       if (resBaseBadge) resBaseBadge.textContent = '₹500';
       if (resBaseAmt)   resBaseAmt.textContent = fmt(500);
     } else if (res.isGiftR) {
-      if (resBaseBadge) resBaseBadge.textContent = '2%';
+      if (resBaseBadge) resBaseBadge.textContent = res.giftBadge || '₹200';
       if (resBaseAmt)   resBaseAmt.textContent = fmt(res.rawDuty);
     } else {
       if (resBaseBadge) resBaseBadge.textContent = (res.rates.base * 100).toFixed(0) + '%';
@@ -674,7 +726,7 @@ window.MH_I18N = {
     const resEffBadge = g('resEffBadge');
     if (resEffBadge) {
       if (res.isPOA)        resEffBadge.textContent = '₹500';
-      else if (res.isGiftR) resEffBadge.textContent = '2%';
+      else if (res.isGiftR) resEffBadge.textContent = res.giftBadge || '₹200';
       else                  resEffBadge.textContent = (res.effectiveRate * 100).toFixed(0) + '%';
     }
 
@@ -700,6 +752,14 @@ window.MH_I18N = {
     const seoMetro = g('seoCtxMetroCess');
     if (seoMetro) {
       seoMetro.style.display = (res.isMMR && res.isStd) ? 'block' : 'none';
+    }
+    const noteBoxEl = g('noteBox');
+    if (noteBoxEl) {
+      if (deed === 'gift_relative' || deed === 'gift_other') {
+        noteBoxEl.innerHTML = '<b>Note (Pending Primary Verification):</b> Confirm registration fee (whether 1% capped at ₹30,000 or ₹200 flat applies to ₹200 family gifts) and Metro Cess / LBT applicability with the Sub-Registrar or against the official fee table on <a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a> before paying.';
+      } else if (t.noteBox) {
+        noteBoxEl.innerHTML = t.noteBox;
+      }
     }
 
     // Reveal and scroll to results card
@@ -859,7 +919,7 @@ window.MH_I18N = {
 
     // 2. Initialize WhatsApp Lead Capture Sidebar
     if (typeof window.initSidebarListeners === 'function') {
-      window.initSidebarListeners('Maharashtra', '919999999999');
+      window.initSidebarListeners('Maharashtra');
     }
 
     // 3. Setup property value enter key listener

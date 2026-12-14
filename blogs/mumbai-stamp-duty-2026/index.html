@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stamp Duty in Mumbai 2026: Island City vs Suburbs, Metro Cess and the ₹30,000 Registration Cap | StampDutyCalc.in</title>
+  <title>Stamp Duty in Mumbai FY 2026-27: Island City vs Suburbs, Metro Cess and the ₹30,000 Registration Cap | StampDutyCalc.in</title>
   <meta name="description" content="Stamp duty in Mumbai is 6% for male buyers and 5% for women who are sole owners of residential property, and both rates include the 1% metro cess. Registra...">
   <link rel="canonical" href="https://stampdutycalc.in/blogs/mumbai-stamp-duty-2026/">
   <meta name="robots" content="index, follow">
   
   <!-- Open Graph / Social Sharing -->
-  <meta property="og:title" content="Stamp Duty in Mumbai 2026: Island City vs Suburbs, Metro Cess and the ₹30,000 Registration Cap | StampDutyCalc.in">
+  <meta property="og:title" content="Stamp Duty in Mumbai FY 2026-27: Island City vs Suburbs, Metro Cess and the ₹30,000 Registration Cap | StampDutyCalc.in">
   <meta property="og:description" content="Stamp duty in Mumbai is 6% for male buyers and 5% for women who are sole owners of residential property, and both rates include the 1% metro cess. Registra...">
   <meta property="og:url" content="https://stampdutycalc.in/blogs/mumbai-stamp-duty-2026/">
   <meta property="og:type" content="article">
@@ -80,10 +80,40 @@
             "item": "https://stampdutycalc.in/blogs/mumbai-stamp-duty-2026/"
           }
         ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Mumbai Stamp Duty & Registration Calculator FY 2026-27",
+        "url": "https://stampdutycalc.in/blogs/mumbai-stamp-duty-2026/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the stamp duty in Mumbai for male and female buyers in FY 2026-27?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Within Brihanmumbai Municipal Corporation (BMC) limits (Mumbai City and Mumbai Suburban), stamp duty is 6% for male or joint buyers (5% base duty + 1% Metro Cess) and 5% for sole female residential buyers (4% base + 1% Metro Cess), plus a 1% registration fee capped at ₹30,000."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is Mumbai stamp duty 6% while Thane and Navi Mumbai are 7%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mumbai BMC limits attract 5% base stamp duty plus 1% Metro Cess (6% total) with no Local Body Tax (LBT). Neighboring Thane and Navi Mumbai municipal areas levy an additional 1% LBT, bringing their combined male stamp duty to 7%."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3330152306250508" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -108,10 +138,6 @@
       <a href="/about.html" class="nav-main-link">About</a>
       <a href="/contact-us.html" class="nav-main-link">Contact</a>
     </nav>
-    <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
-      <button class="lang-btn active" id="lang-en" onclick="switchLang('en')" type="button" aria-pressed="true">EN</button>
-      <button class="lang-btn" id="lang-bn" onclick="switchLang('bn')" type="button" aria-pressed="false">বাংলা</button>
-    </div>
     
     <a href="/maharashtra/#calc-card" class="header-cta" id="headerCta">Calculate Now ↓</a>
   </div>
@@ -130,10 +156,10 @@
 <article class="article-container">
   <header class="article-header">
     <div class="guide-card-tag">Maharashtra Stamp Duty</div>
-    <h1>Stamp Duty in Mumbai 2026: Island City vs Suburbs, Metro Cess and the ₹30,000 Registration Cap</h1>
+    <h1>Stamp Duty in Mumbai FY 2026-27: Island City vs Suburbs, Metro Cess and the ₹30,000 Registration Cap</h1>
     
     <div class="article-meta-bar">
-      <div class="article-meta-item">📅 <strong>Last Reviewed:</strong> October 2026</div>
+      <div class="article-meta-item">📅 <strong>Edition:</strong> 2026 Statutory Guide</div>
       <div class="article-meta-item">⏱️ <strong>Reading Time:</strong> 10 min read</div>
       <div class="article-meta-item">🏛️ <strong>Jurisdiction:</strong> Maharashtra</div>
     </div>
@@ -141,6 +167,38 @@
 
 
   <div class="article-content">
+<section aria-label="Mumbai Stamp Duty Calculator" style="background: var(--cream, #f9f7f2); border: 1px solid var(--border, #e2ddd2); border-left: 4px solid var(--forest, #1b4332); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem;">
+  <h2 style="margin-top: 0; font-size: 1.15rem; color: var(--forest, #1b4332);">Mumbai Stamp Duty &amp; Registration Fee Calculator (FY 2026-27)</h2>
+  <form id="mumbaiForm" onsubmit="return false;" style="display: grid; gap: 0.75rem; margin-top: 0.75rem;">
+    <div>
+      <label for="mumDistrict" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Mumbai District (BMC Limits)</label>
+      <select id="mumDistrict" onchange="calcMumbai()" style="width: 100%; padding: 0.55rem; border: 1px solid var(--border, #ccc); border-radius: 6px; background: #fff;">
+        <option value="suburban">Mumbai Suburban (Andheri, Bandra, Borivali, Kurla, Mulund — 6%)</option>
+        <option value="city">Mumbai City (South Mumbai / Island City — 6%)</option>
+      </select>
+    </div>
+    <div>
+      <label for="mumBuyer" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Buyer Ownership Type</label>
+      <select id="mumBuyer" onchange="calcMumbai()" style="width: 100%; padding: 0.55rem; border: 1px solid var(--border, #ccc); border-radius: 6px; background: #fff;">
+        <option value="male">Male / Joint Ownership (6% Total)</option>
+        <option value="female">Female Sole Owner (5% Total — 1% Women Rebate)</option>
+      </select>
+    </div>
+    <div>
+      <label for="mumVal" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Property Agreement or Ready Reckoner Value (₹)</label>
+      <input type="number" id="mumVal" value="15000000" min="10000" step="25000" oninput="calcMumbai()" style="width: 100%; padding: 0.55rem; border: 1px solid var(--border, #ccc); border-radius: 6px; background: #fff;" required />
+    </div>
+    <button type="button" onclick="calcMumbai()" style="background: var(--forest, #1b4332); color: #fff; border: none; border-radius: 6px; padding: 0.65rem 1rem; font-weight: 700; cursor: pointer;">Calculate Mumbai Registry Cost</button>
+  </form>
+  <div id="mumOut" aria-live="polite" style="margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border, #e2ddd2); font-size: 0.92rem;">
+    <p style="margin: 0.25rem 0;"><strong>Mumbai Stamp Duty Rate:</strong> <span id="mum_rate">6% (5% Base + 1% Metro Cess)</span></p>
+    <p style="margin: 0.25rem 0;"><strong>Estimated Stamp Duty:</strong> <span id="mum_duty">₹9,00,000</span></p>
+    <p style="margin: 0.25rem 0;"><strong>Registration Fee (Capped at ₹30,000 above ₹30L):</strong> <span id="mum_reg">₹30,000</span></p>
+    <p style="margin: 0.35rem 0 0; font-size: 1rem; color: var(--forest, #1b4332);"><strong>Total Government Registry Payable:</strong> <span id="mum_total">₹9,30,000</span></p>
+    <small style="display: block; margin-top: 0.4rem; color: var(--muted, #555);">Note: Residential properties registered solely in a female buyer's name receive a 1% stamp duty reduction (subject to lock-in rules on resale to a male buyer within 15 years).</small>
+  </div>
+</section>
+<script src="/assets/js/calculators/regional-widgets.js"></script>
 <p><strong>Stamp duty in Mumbai is 6% for male buyers and 5% for women who are sole owners of residential property, and both rates include the 1% metro cess.</strong> Registration is 1% of the value but never more than ₹30,000 above ₹30 Lakhs, which is why the all-in cost per rupee falls as a flat gets more expensive.</p>
 <p>Buyers comparing a flat in South Mumbai with one in Borivali often assume the stamp duty differs. It does not. The rate is the same across the whole Brihanmumbai Municipal Corporation (BMC) area, island city and suburbs alike. What differs is the value the duty is charged on, because the Ready Reckoner rates vary sharply between zones.</p>
 <p>This guide breaks down Mumbai's rate structure, explains the metro cess, shows why the registration cap changes the economics of larger purchases, and works through examples on real values.</p>
@@ -196,7 +254,7 @@
     </tr>
     <tr>
       <td>Male + female (joint)</td>
-      <td>Sources differ</td>
+      <td>Standard male rate applies (6%)</td>
       <td>1%</td>
       <td>6% to 6.5%</td>
       <td>1%, max ₹30,000</td>
@@ -379,7 +437,7 @@
 </table></div>
 <p>The extra cost is ₹90,000. Do this check before you agree on the price.</p>
 <h2 id="sec-8">8. Other Documents and Tax Savings</h2>
-<p>This is a brief outline. Separate guides cover each deed.</p>
+<p>Beyond standard residential sales in Mumbai, other property instruments follow separate Maharashtra Stamp Act rules:</p>
 <ul>
   <li><strong>Gift deed.</strong> A gift of residential or agricultural property to a spouse, child, grandchild or a deceased son's widow is reported at a flat ₹200 under Article 34. Other gifts attract a percentage of market value. The registration fee applies, capped at ₹30,000.</li>
   <li><strong>Power of attorney.</strong> A PoA authorising sale of immovable property is taxed under Article 48 at the conveyance rate on market value, with a fixed ₹500 reported for a PoA without consideration to close relatives. Confirm the clause for your document.</li>
@@ -395,18 +453,7 @@
   <li>For new flats: RERA number, commencement and occupancy certificates</li>
   <li>Latest BMC property tax receipt</li>
   <li>GRAS challan or e-SBTR, and the valuation printout</li>
-  <li>TDS proof where the consideration is ₹50 Lakhs or more (Form 26QB; confirm current form references under the Income-tax Act, 2025)</li>
-  <li>Two witnesses with ID and photographs</li>
-</ul>
-<p><strong>Common errors</strong></p>
-<ol>
-  <li>Assuming South Mumbai and the suburbs have different stamp duty rates.</li>
-  <li>Applying the BMC rate to a property in Thane or Navi Mumbai.</li>
-  <li>Budgeting a full 1% registration fee on a flat above ₹30 Lakhs.</li>
-  <li>Not checking the Ready Reckoner value for the exact zone.</li>
-  <li>Assuming a joint purchase with a male co-owner gets the women's concession.</li>
-  <li>Using area figures that do not match between the agreement and the valuation.</li>
-  <li>Counting the metro cess twice.</li>
+  <li>TDS proof: where the consideration or stamp duty value is <strong>₹50 lakh or more</strong>, the buyer deducts <strong>1% TDS</strong> on payment to a resident seller (Section 194-IA of the Income-tax Act, 1961 / Section 393(1), Table Sl. No. 3(i) of the Income-tax Act, 2025) and deposits it via <strong>Form 26QB</strong> (or successor form under the 2025 Act where notified) within <strong>30 days from the end of the month of deduction</strong> (Rule 30(2A)).</li>
 </ol>
 <h2 id="sec-10">10. Frequently Asked Questions</h2>
 <h3>What is the stamp duty in Mumbai in 2026?</h3>
@@ -418,7 +465,7 @@
 <h3>What is the registration fee in Mumbai?</h3>
 <p>1% of the value, capped at ₹30,000 for property above ₹30 Lakhs. Below ₹30 Lakhs it is 1% of the value.</p>
 <h3>Does a joint purchase with my wife get the women's concession?</h3>
-<p>Most sources say no, because the concession applies only where the woman is the sole owner. Some calculators show a blended rate, so confirm with the Sub-Registrar.</p>
+<p>No. Under the Maharashtra Revenue and Forest Department notification, the 1% concession applies only where the residential property is registered solely in a woman's name (or jointly among women). Confirm with the Sub-Registrar before registering.</p>
 <h3>Did Ready Reckoner rates change for 2026-27?</h3>
 <p>No. The state kept them unchanged for FY 2026-27.</p>
 <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border);">
@@ -429,7 +476,7 @@
   <div class="calc-callout-card" style="margin-top: 3.5rem;">
     <div class="calc-callout-text">
       <h3>Ready to Calculate Your Exact Maharashtra Stamp Duty?</h3>
-      <p>Estimate payable stamp duty and registration fees instantly with our free statutory calculator.</p>
+      <p>Compute Mumbai stamp duty (6% men / 5% women sole owner including 1% Metro Cess) and the ₹30,000 capped registration fee.</p>
     </div>
     <a href="/maharashtra/" class="calc-callout-btn">Open Maharashtra Calculator →</a>
   </div>
@@ -447,7 +494,7 @@
         <h4>Maharashtra Ready Reckoner Rate 2026-27: How to Check eASR on IGR Maharashtra and Calculate Market Value</h4>
         <span class="read-link">Read Guide →</span>
       </a>
-      <a href="/blogs/maharashtra-stamp-duty-registration-charges-2026/" class="related-article-card">
+      <a href="/blogs/maharashtra-stamp-duty-guide-2026/" class="related-article-card">
         <span class="guide-card-tag" style="margin-bottom:0.5rem; font-size:0.68rem;">Maharashtra Stamp Duty</span>
         <h4>Maharashtra Stamp Duty &amp; Registration Charges 2026: Ready Reckoner Rate, Metro Cess, Thane and Navi Mumbai Guide</h4>
         <span class="read-link">Read Guide →</span>
@@ -461,7 +508,6 @@
     <a href="/about.html">About Us</a>
     <a href="/contact-us.html">Contact Us</a>
     <a href="/blogs/">Blogs</a>
-    <a href="/guides/">Guides</a>
     <a href="/privacy-policy.html">Privacy Policy</a>
     <a href="/disclaimer.html">Disclaimer</a>
     <a href="/terms.html">Terms of Use</a>

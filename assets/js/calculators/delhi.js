@@ -13,6 +13,10 @@
   'use strict';
 
   // --- 1. RATES DATA ---
+  // Verified against Delhi Revenue Dept (https://revenue.delhi.gov.in) and
+  // MCD Gazette Notification dated 10 July 2023 (No. A&C(HQ)/TD/2023-24/1464) on 2026-12-06:
+  // > ₹25L in MCD: Male 7% (3% state + 4% MCD), Female 5% (2% state + 3% MCD), Joint 6% (2.5% + 3.5%)
+  // <= ₹25L in MCD: Male 6% (3% + 3%), Female 4% (2% + 2%), Joint 5% (2.5% + 2.5%)
   const STATE_STAMP_DUTY = { male: 0.03, female: 0.02, joint: 0.025 };
   const MCD_TRANSFER_DUTY = {
     threshold: 2500000,
@@ -58,7 +62,7 @@
 
 const DELHI_I18N = {
   en: {
-    heroBadge: "Delhi · National Capital Territory · 2025–2026 Rates",
+    heroBadge: "Delhi · National Capital Territory · FY 2026-27 Rates",
     heroH1: "Calculate <em>Stamp Duty</em><br>&amp; Registration in Delhi",
     heroSub: "Instant calculations for South Delhi, Dwarka, Rohini, Vasant Kunj, MCD &amp; NDMC areas.",
     pill1: "✓ Delhi Revenue Dept &amp; MCD Verified",
@@ -86,7 +90,7 @@ const DELHI_I18N = {
     breakdownTitle: "Itemized Statutory Breakdown",
     valBasisLabel: "Chargeable Property Value:",
     effectiveRateLabel: "Effective Combined Tariff:",
-    disclaimerText: "Rates as per <b>Delhi Department of Revenue &amp; MCD Gazette Notifications 2025–2026</b>. Rates last verified May 2026. For circle rate categories A through H, visit <a href='https://revenue.delhi.gov.in' target='_blank' rel='noopener'>revenue.delhi.gov.in</a>.",
+    disclaimerText: "Rates as per <b>Delhi Department of Revenue &amp; MCD Gazette Notifications (July 10, 2023)</b>. Rates last checked against official sources on 06 December 2026. For circle rate categories A through H, visit <a href='https://revenue.delhi.gov.in' target='_blank' rel='noopener'>revenue.delhi.gov.in</a>.",
     copyBtn: "📋 Copy Result",
     shareBtn: "↗ Share",
     resetBtn: "↩ Reset",
@@ -94,11 +98,11 @@ const DELHI_I18N = {
     numCrore: "Crore",
     numLakh: "Lakh",
     numThousand: "Thousand",
-    tdsTitle: "Income Tax TDS under Section 194-IA (Separate Obligation)",
-    tdsDesc: "For property purchases of ₹50 Lakhs or more, the buyer must deduct 1% TDS from payments to the seller and remit it via Form 26QB. This is separate from stamp duty & registration."
+    tdsTitle: "Income Tax TDS — Section 194-IA / Section 393(1) (Separate Obligation)",
+    tdsDesc: "Where property consideration or stamp duty value is ₹50 lakh or more (Section 194-IA, Income-tax Act, 1961 / Section 393(1) Table Sl. No. 3(i), Income-tax Act, 2025), the buyer must deduct 1% TDS and deposit it via Form 26QB within 30 days from the end of the month of deduction (Rule 30(2A)). Separate from stamp duty & registration."
   },
   hi: {
-    heroBadge: "दिल्ली · राष्ट्रीय राजधानी क्षेत्र · 2025–2026 दरें",
+    heroBadge: "दिल्ली · राष्ट्रीय राजधानी क्षेत्र · FY 2026-27 दरें",
     heroH1: "दिल्ली में <em>स्टाम्प ड्यूटी</em><br>&amp; संपत्ति पंजीकरण शुल्क की गणना",
     heroSub: "दक्षिण दिल्ली, द्वारका, रोहिणी, वसंत कुंज, MCD एवं NDMC क्षेत्रों के लिए सटीक गणना।",
     pill1: "✓ दिल्ली राजस्व विभाग एवं MCD द्वारा सत्यापित",
@@ -126,7 +130,7 @@ const DELHI_I18N = {
     breakdownTitle: "मदवार शुल्क विवरण",
     valBasisLabel: "प्रभार्य संपत्ति मूल्य:",
     effectiveRateLabel: "प्रभावी कुल प्रतिशत दर:",
-    disclaimerText: "दरें <b>दिल्ली राजस्व विभाग एवं MCD गजट अधिसूचना 2025–2026</b> के अनुसार हैं। आधिकारिक सर्किल रेट के लिए <a href='https://revenue.delhi.gov.in' target='_blank' rel='noopener'>revenue.delhi.gov.in</a> पर जाएं।",
+    disclaimerText: "दरें <b>दिल्ली राजस्व विभाग एवं MCD गजट अधिसूचना (10 जुलाई 2023)</b> के अनुसार हैं। आधिकारिक स्रोतों से अंतिम जांच: 06 दिसंबर 2026। <a href='https://revenue.delhi.gov.in' target='_blank' rel='noopener'>revenue.delhi.gov.in</a> पर जाएं।",
     copyBtn: "📋 परिणाम कॉपी करें",
     shareBtn: "↗ शेयर करें",
     resetBtn: "↩ नई गणना",
@@ -183,13 +187,26 @@ const DELHI_I18N = {
     const tdsApplicable = (chargeableVal >= 5000000 && deedType === 'sale');
     const tdsAmount = tdsApplicable ? Math.round(chargeableVal * 0.01) : 0;
 
+    const fmtPct = (r) => (r * 100).toFixed(1).replace(/\.0$/, '') + '%';
+    const breakdown = [
+      { label: `State Stamp Duty (${fmtPct(rates.stateDutyRate)})`, amount: stateStampDuty }
+    ];
+    if (mcdTransferDuty > 0) {
+      breakdown.push({ label: `MCD Transfer Duty (${fmtPct(rates.mcdTransferRate)})`, amount: mcdTransferDuty });
+    }
+    breakdown.push(
+      { label: `Total Stamp Duty (${fmtPct(rates.totalStampDutyRate)})`, amount: totalStampDuty },
+      { label: `Registration Fee (${fmtPct(rates.registrationRate)})`, amount: registrationFee },
+      { label: 'Pasting Charge (Sub-Registrar)', amount: pastingFee }
+    );
+
     return {
       chargeableVal, agreementVal, circleRateVal, valuationBasis,
       buyerGender, municipalArea, deedType,
       stateStampDuty, mcdTransferDuty, totalStampDuty,
       registrationFee, pastingFee, totalStatutoryOutgo,
       effectiveTotalRate, tdsApplicable, tdsAmount,
-      femaleRebateSavings, rates
+      femaleRebateSavings, rates, breakdown
     };
   }
 
@@ -370,7 +387,7 @@ const DELHI_I18N = {
     resultsBox.style.display = 'block';
 
     g('resultTotal').textContent = fmt(res.totalStatutoryOutgo);
-    g('resultEffectiveRate').textContent = `${res.effectiveTotalRate}%`;
+    g('resultEffectiveRate').textContent = `${Number(res.effectiveTotalRate).toFixed(2)}%`;
     g('resultBasis').textContent = `${fmt(res.chargeableVal)} (${res.valuationBasis === 'agreement' ? 'Agreement Value' : 'Delhi Circle Rate'})`;
 
     const breakdownTbody = g('breakdownBody');
@@ -480,7 +497,7 @@ const DELHI_I18N = {
 
     // 2. Initialize WhatsApp Lead Capture Sidebar for Delhi
     if (typeof window.initSidebarListeners === 'function') {
-      window.initSidebarListeners('Delhi NCR', '919752623983');
+      window.initSidebarListeners('Delhi');
     }
 
     // 3. Input listeners for live words conversion and enter trigger

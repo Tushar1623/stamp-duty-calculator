@@ -4,22 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maharashtra Stamp Duty Calculator 2026 | Navi Mumbai, Thane, Ready Reckoner Rates, Female Buyer Concession |
-    StampDutyCalc.in</title>
-  <meta name="description"
-    content="Calculate stamp duty & registration charges in Maharashtra 2026. Navi Mumbai 7% (NMMC/CIDCO), Thane 7% (TMC), Mumbai City 6% (BMC). Includes 1% Metro Cess, LBT, Ready Reckoner Rates 2026 & female buyer 1% concession. Registration fee capped at ₹30,000. Instant, accurate results.">
-  <meta property="og:title"
-    content="Maharashtra Stamp Duty Calculator 2026 | Navi Mumbai, Thane, Ready Reckoner Rates | StampDutyCalc.in">
-  <meta property="og:description"
-    content="Free calculator for Maharashtra stamp duty 2026. Covers Navi Mumbai (7%), Thane (7%), Mumbai (6%), 1% Metro Cess, Ready Reckoner Rates, female buyer concession & ₹30,000 registration fee cap.">
-  <link rel="canonical" href="https://stampdutycalc.in/maharashtra">
-  <meta property="og:url" content="https://stampdutycalc.in/maharashtra">
+  <title>Maharashtra Stamp Duty &amp; Registration Calculator (FY 2026-27): Mumbai 6%/5%, Pune, Thane &amp; Navi Mumbai 7%/6% | StampDutyCalc.in</title>
+  <meta name="description" content="Free Maharashtra stamp duty calculator (FY 2026-27). Mumbai 6% men / 5% women; Pune, Thane &amp; Navi Mumbai 7% men / 6% women (incl. 1% Metro Cess + LBT); ₹30,000 registration cap.">
+  <meta property="og:title" content="Maharashtra Stamp Duty &amp; Registration Calculator (FY 2026-27): Mumbai 6%/5%, Pune, Thane &amp; Navi Mumbai 7%/6% | StampDutyCalc.in">
+  <meta property="og:description" content="Free Maharashtra stamp duty calculator (FY 2026-27). Mumbai 6% men / 5% women; Pune, Thane &amp; Navi Mumbai 7% men / 6% women (incl. 1% Metro Cess + LBT); ₹30,000 registration cap.">
+  <link rel="canonical" href="https://stampdutycalc.in/maharashtra/">
+  <meta property="og:url" content="https://stampdutycalc.in/maharashtra/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="StampDutyCalc.in">
   <meta name="google-site-verification" content="kGk4RXGlsBH-oeVJowOmys6yP04SQdzL0ltF1t-bY">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&amp;display=swap"
     rel="stylesheet">
-  <link rel="canonical" href="https://stampdutycalc.in/maharashtra">
   <link rel="preload" href="/assets/css/style.css" as="style">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="preload"
@@ -169,12 +164,6 @@
         <a href="/about.html" class="nav-main-link">About</a>
         <a href="/contact-us.html" class="nav-main-link">Contact</a>
       </nav>
-      <div class="lang-toggle" role="group" aria-label="Language / भाषा">
-        <button class="lang-btn active" id="lang-en" onclick="switchLang('en')" type="button"
-          aria-pressed="true">EN</button>
-        <button class="lang-btn" id="lang-mr" onclick="switchLang('mr')" type="button"
-          aria-pressed="false">मराठी</button>
-      </div>
       
       <button class="header-cta" id="headerCta"
         onclick="g('calc-card').scrollIntoView({behavior:'smooth'});g('propertyValue').focus();">
@@ -189,7 +178,7 @@
         <a href="/"><span>Home</span></a>
       </li>
       <li>
-        <a href="/maharashtra"><span>Maharashtra</span></a>
+        <a href="/maharashtra/"><span>Maharashtra</span></a>
       </li>
       <li id="breadcrumbCity" style="display:none;">
         <span id="breadcrumbCityName" aria-current="page"></span>
@@ -198,7 +187,7 @@
   </nav>
 
   <section class="hero">
-    <div class="hero-badge" id="heroBadge">Maharashtra · 2025-2026 · Current Rates</div>
+    <div class="hero-badge" id="heroBadge">Maharashtra · FY 2026-27 · Current Rates</div>
     <h1 id="heroH1">Calculate <em>Stamp Duty</em><br>&amp; Registration in Maharashtra</h1>
     <p class="hero-sub" id="heroSub">Instant, accurate calculations — Navi Mumbai, Thane, Mumbai City, Suburban &amp;
       all districts.</p>
@@ -211,7 +200,7 @@
   </section>
 
   <main class="main">
-    <div class="rates-verified" id="ratesVerified">Rates Last Verified on <span id="verifiedDate">—</span></div>
+    <div class="rates-verified" id="ratesVerified">Rates last checked against official sources on 06 December 2026 — see sources below (<a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a>, Maharashtra Stamp Act, 1958 &amp; Registration Act, 1908).</div>
 
     <div class="page-layout">
       <div class="calc-column">
@@ -226,15 +215,15 @@
               <div class="zone-group" role="group" aria-label="Property Zone">
                 <button class="zone-btn active" id="btn-zone-urban" onclick="setZone('urban')" type="button">
                   <span id="zoneUrbanBtn">🏙️ Urban / Corp.</span>
-                  <span class="rate-tag">7%</span>
+                  <span class="rate-tag">5%</span>
                 </button>
                 <button class="zone-btn" id="btn-zone-mun" onclick="setZone('mun_council')" type="button">
                   <span>🏘️ Mun. Council</span>
-                  <span class="rate-tag">6%</span>
+                  <span class="rate-tag">4%</span>
                 </button>
                 <button class="zone-btn" id="btn-zone-rural" onclick="setZone('rural')" type="button">
                   <span>🌾 Rural / GP</span>
-                  <span class="rate-tag">5%</span>
+                  <span class="rate-tag">3%</span>
                 </button>
               </div>
 
@@ -249,11 +238,11 @@
                     <option value="mumbai-suburban">Mumbai Suburban (BMC – Suburbs)</option>
                   </optgroup>
                   <optgroup label="Pune Region">
-                    <option value="other" data-zone="urban">Pune (PMC)</option>
-                    <option value="other" data-zone="urban">Pimpri-Chinchwad (PCMC)</option>
+                    <option value="pune" data-zone="urban">Pune (PMC)</option>
+                    <option value="pune" data-zone="urban">Pimpri-Chinchwad (PCMC)</option>
                   </optgroup>
                   <optgroup label="Nagpur Region">
-                    <option value="other" data-zone="urban">Nagpur (NMC)</option>
+                    <option value="nagpur" data-zone="urban">Nagpur (NMC)</option>
                   </optgroup>
                   <optgroup label="Rest of Maharashtra">
                     <option value="other" data-zone="urban">Nashik (NMC)</option>
@@ -271,10 +260,17 @@
                 <label for="deedType" id="labelDeed">Deed Type</label>
                 <select id="deedType" onchange="updateDeedNote()">
                   <option value="sale" id="optDeedSale">Sale / Transfer Deed</option>
-                  <option value="gift_relative" id="optDeedGiftRel">Gift Deed — Blood Relative</option>
+                  <option value="gift_relative" id="optDeedGiftRel">Gift Deed — Family (Article 34)</option>
                   <option value="gift_other" id="optDeedGiftOther">Gift Deed — Non-Relative</option>
                   <option value="poa" id="optDeedPoa">Power of Attorney (General)</option>
                 </select>
+                <div id="giftCategoryWrap" style="display:none; margin-top:0.75rem;">
+                  <label for="giftCategory" id="labelGiftCategory" style="display:block; font-size:0.8rem; font-weight:600; margin-bottom:0.35rem; color:var(--ink);">Donor–Donee Relationship &amp; Property Type (Article 34)</label>
+                  <select id="giftCategory" onchange="hideResults()">
+                    <option value="close_res">Spouse, Son, Daughter, Grandchild, or Deceased Son's Wife (Residential / Agricultural) — ₹200 flat</option>
+                    <option value="family_other">Parent, Brother, Sister, or Commercial/Non-Residential Property to Family — 3%</option>
+                  </select>
+                </div>
                 <div class="deed-note" id="deedNoteBox"></div>
               </div>
 
@@ -409,7 +405,7 @@
             </div>
           </div>
           <div class="note-box" id="noteBox">
-            <b>Note:</b> This estimate is based on Maharashtra government rates for 2025-2026. Final amount is
+            <b>Note:</b> This estimate is based on Maharashtra government rates for FY 2026-27. Final amount is
             determined by the Sub-Registrar's office based on IGR Maharashtra Ready Reckoner rates, property category,
             and applicable exemptions. Verify at igrmaharashtra.gov.in.
           </div>
@@ -437,8 +433,8 @@
                 registration guidance — free consultation.</p>
             </div>
             <a class="lead-magnet-btn"
-              href="https://wa.me/919999999999?text=Hi%2C+I+used+StampDutyCalc.in+and+need+a+property+valuation+in+Maharashtra."
-              target="_blank" rel="noopener">💬 WhatsApp</a>
+              data-wa-region="maharashtra" data-wa-text="Hi, I used StampDutyCalc.in and need a property valuation in Maharashtra." href="https://wa.me/919230374700?text=Hi%2C%20I%20used%20StampDutyCalc.in%20and%20need%20a%20property%20valuation%20in%20Maharashtra."
+              target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
           </div>
         </div>
 
@@ -446,7 +442,7 @@
         <div class="info-section">
           <div class="accordion-item">
             <button class="accordion-btn" onclick="toggleAccordion(this)" type="button">
-              <span id="acc1Title">📊 Maharashtra Stamp Duty Rates 2025-2026</span><span class="icon">▼</span>
+              <span id="acc1Title">📊 Maharashtra Stamp Duty Rates FY 2026-27</span><span class="icon">▼</span>
             </button>
             <div class="accordion-content">
               <table class="rate-table">
@@ -478,6 +474,14 @@
                     <td><b>6%</b></td>
                   </tr>
                   <tr>
+                    <td>Pune (PMC / PCMC) &amp; Nagpur (NMC)</td>
+                    <td>5%</td>
+                    <td>1%</td>
+                    <td>1%</td>
+                    <td><b>7%</b></td>
+                    <td><b>6%</b></td>
+                  </tr>
+                  <tr>
                     <td>Mumbai City / Suburban (BMC)</td>
                     <td>5%</td>
                     <td>1%</td>
@@ -486,29 +490,32 @@
                     <td><b>5%</b></td>
                   </tr>
                   <tr>
-                    <td>Other – Urban / Municipal Corp.</td>
-                    <td colspan="3">All-inclusive</td>
-                    <td><b>7%</b></td>
-                    <td><b>6%</b></td>
-                  </tr>
-                  <tr>
-                    <td>Other – Municipal Council</td>
-                    <td colspan="3">All-inclusive</td>
-                    <td><b>6%</b></td>
-                    <td><b>5%</b></td>
-                  </tr>
-                  <tr>
-                    <td>Other – Rural / Gram Panchayat</td>
-                    <td colspan="3">All-inclusive</td>
+                    <td>Other Municipal Corporations (Art. 25(b)(iii))</td>
+                    <td>5%</td>
+                    <td>—</td>
+                    <td>—</td>
                     <td><b>5%</b></td>
                     <td><b>4%</b></td>
                   </tr>
+                  <tr>
+                    <td>Municipal Council / Cantonment (Art. 25(b)(ii))</td>
+                    <td>4%</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>4%</b></td>
+                    <td><b>3%</b></td>
+                  </tr>
+                  <tr>
+                    <td>Rural / Gram Panchayat (Art. 25(b)(i))</td>
+                    <td>3%</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td><b>3%</b></td>
+                    <td><b>2%</b></td>
+                  </tr>
                 </tbody>
               </table>
-              <p style="margin-top:0.7rem;" id="acc1Note">*Female rebate applies only for sole women ownership.
-                Registration fee is 1% of market value, <b>capped at ₹30,000</b> for properties above ₹30 Lakhs. Verify
-                current rates at <a href="https://igrmaharashtra.gov.in" target="_blank"
-                  rel="noopener">igrmaharashtra.gov.in</a>.</p>
+              <p style="margin-top:0.7rem;" id="acc1Note">*Sources: Maharashtra Stamp Act, 1958 (Schedule I, Article 25 &amp; Section 149A Metro Cess) and Registration Act, 1908 Fee Table (<a href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a>). Female rebate (1% on residential sole ownership). Registration fee is 1% of market value, <b>capped at ₹30,000</b> above ₹30 Lakhs.</p>
             </div>
           </div>
 
@@ -517,12 +524,8 @@
               <span id="acc2Title">⚡ Metro Cess &amp; Local Body Tax (LBT) Explained</span><span class="icon">▼</span>
             </button>
             <div class="accordion-content" id="acc2Html">
-              <p><b>Metro Cess (1%)</b> is levied by the state government to fund metro rail infrastructure in the
-                Mumbai Metropolitan Region. It applies in Navi Mumbai, Thane, Mumbai City, and Mumbai Suburban on top of
-                the base stamp duty.</p>
-              <p style="margin-top:0.5rem;"><b>Local Body Tax / Transport Cess (1%)</b> is an additional cess collected
-                for the benefit of the respective local body — NMMC in Navi Mumbai and TMC in Thane. It does not apply
-                in Mumbai City/Suburban or other districts.</p>
+              <p><b>Metro Cess (1%)</b> is levied under Section 149A of the Maharashtra Stamp Act to fund metro rail infrastructure in notified metro-project cities: <b>Mumbai, Navi Mumbai, Thane, Pune (PMC/PCMC), and Nagpur</b>.</p>
+              <p style="margin-top:0.5rem;"><b>Local Body Tax / Surcharge (1%)</b> applies in <b>Navi Mumbai, Thane, Pune (PMC/PCMC), and Nagpur</b> on top of the 5% base duty and 1% Metro Cess (total 7%). It does not apply in Mumbai BMC limits (total 6%) or non-metro districts.</p>
               <table class="rate-table" style="margin-top:0.8rem;">
                 <thead>
                   <tr>
@@ -534,25 +537,25 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Navi Mumbai</td>
+                    <td>Navi Mumbai / Thane</td>
                     <td>✓ 1%</td>
                     <td>✓ 1%</td>
                     <td><b>2%</b></td>
                   </tr>
                   <tr>
-                    <td>Thane</td>
+                    <td>Pune (PMC/PCMC) / Nagpur</td>
                     <td>✓ 1%</td>
                     <td>✓ 1%</td>
                     <td><b>2%</b></td>
                   </tr>
                   <tr>
-                    <td>Mumbai City / Suburban</td>
+                    <td>Mumbai City / Suburban (BMC)</td>
                     <td>✓ 1%</td>
                     <td>✗</td>
                     <td><b>1%</b></td>
                   </tr>
                   <tr>
-                    <td>Other Districts</td>
+                    <td>Other Districts (Non-Metro)</td>
                     <td>✗</td>
                     <td>✗</td>
                     <td><b>—</b></td>
@@ -666,8 +669,7 @@
                   male+female registration does not qualify.</li>
                 <li style="margin-bottom:0.3rem;"><b>Affordable Housing (MahaRERA registered, below ₹45L):</b> Reduced
                   stamp duty of 1% in select schemes. Verify with the developer.</li>
-                <li style="margin-bottom:0.3rem;"><b>Gift Deed to Blood Relative:</b> 2% stamp duty + registration fee
-                  (flat rate), instead of full market rate.</li>
+                <li style="margin-bottom:0.3rem;"><b>Gift Deed (Article 34):</b> Flat ₹200 stamp duty for residential/agricultural property gifted to a spouse, son, daughter, grandchild, or deceased son's wife; 3% for parents, siblings, or commercial property to family. Registration fee is 1% (capped at ₹30,000 above ₹30 Lakhs).</li>
                 <li style="margin-bottom:0.3rem;"><b>Registration Cap:</b> Registration fee is capped at ₹30,000 for
                   properties above ₹30 Lakhs — this alone can save ₹20,000–₹1L+ on high-value properties vs states
                   without a cap.</li>
@@ -756,15 +758,6 @@
                   </ul>
                 </div>
               </div>
-              <div class="cl-dl-strip" style="margin-top:0.85rem;">
-                <div class="cl-dl-icon">📄</div>
-                <div class="cl-dl-text">
-                  <strong>Maharashtra Property Registration Checklist 2026 (PDF)</strong>
-                  <p>Printable checklist with all 4 sections + Day-of-Registration guide + Mutation reminder.</p>
-                </div>
-                <a href="#" class="cl-dl-btn"
-                  onclick="g('calc-card').scrollIntoView({behavior:'smooth'});return false;">⬇ Get PDF</a>
-              </div>
             </div>
           </div>
         </div>
@@ -775,7 +768,7 @@
       <aside class="sidebar">
         <div class="sidebar-card">
           <div class="sidebar-header">
-            <div class="sidebar-eyebrow">Free Download · 2026 Edition</div>
+            <div class="sidebar-eyebrow">Free WhatsApp Checklist · 2026 Edition</div>
             <h3>The 2026 Maharashtra Property<br><em>Registration Checklist</em></h3>
             <p>4-section printable checklist — everything you need before visiting the Sub-Registrar's office in Navi
               Mumbai, Thane, Mumbai or any district.</p>
@@ -828,26 +821,17 @@
               </div>
               <button class="sb-submit" id="sbSubmit" type="button" onclick="submitSidebar()">
                 <div class="btn-spinner"></div>
-                <span class="btn-text">📄 Send Me the 2026 Checklist</span>
+                <span class="btn-text">📄 Send Me the 2026-27 Checklist</span>
               </button>
-              <div class="trust-badge">
-                <div class="trust-badge-icon">🏅</div>
-                <div class="trust-badge-text">
-                  <strong>Verified by MH Real Estate Experts</strong>
-                  <div class="trust-badge-stars">★★★★★</div>
-                  <p>Rates reviewed by licensed document writers &amp; IGR-registered professionals.</p>
-                </div>
-              </div>
               <p class="sb-disclaimer">By submitting, you agree to receive the checklist via WhatsApp. We respect your
                 privacy.</p>
             </div>
             <div class="sb-success" id="sbSuccess">
               <div class="success-icon">✓</div>
-              <h4>You're all set!</h4>
-              <p>Your checklist is on its way via WhatsApp. Check your messages from <b>StampDutyCalc.in</b>.</p>
+              <h4>Request ready on WhatsApp</h4>
+              <p>We send the checklist via WhatsApp. If your chat window did not open automatically, tap <b>Open WhatsApp</b> below to send your request — we will reply with your checklist shortly.</p>
               <div class="sb-success-actions">
-                <a class="sb-action-btn dl" href="#">⬇ Direct Download</a>
-                <a class="sb-action-btn wa" href="https://wa.me/919999999999" target="_blank" rel="noopener">💬 Open
+                <a class="sb-action-btn wa" data-wa-region="maharashtra" href="https://wa.me/919230374700" target="_blank" rel="noopener noreferrer">💬 Open
                   WhatsApp</a>
               </div>
               <p style="margin-top:0.75rem;font-size:0.73rem;">Didn't get it? <a href="#"
@@ -863,7 +847,7 @@
             <div class="sidebar-rate-heading">Quick Rate Reference</div>
             <div class="sidebar-rate-list">
               <div class="sidebar-rate-row">
-                <span>🏙️ Navi Mumbai / Thane</span>
+                <span>🏙️ Pune / Thane / Navi Mumbai / Nagpur</span>
                 <span class="sidebar-rate-val">7% + 1%</span>
               </div>
               <div class="sidebar-rate-row">
@@ -871,12 +855,16 @@
                 <span class="sidebar-rate-val">6% + 1%</span>
               </div>
               <div class="sidebar-rate-row">
-                <span>🏘️ Other – Urban / Corp.</span>
-                <span class="sidebar-rate-val">7% + 1%</span>
+                <span>🏘️ Other Municipal Corp.</span>
+                <span class="sidebar-rate-val">5% + 1%</span>
               </div>
               <div class="sidebar-rate-row">
-                <span>🌾 Other – Rural / GP</span>
-                <span class="sidebar-rate-val">5% + 1%</span>
+                <span>🏛️ Municipal Council</span>
+                <span class="sidebar-rate-val">4% + 1%</span>
+              </div>
+              <div class="sidebar-rate-row">
+                <span>🌾 Rural / Gram Panchayat</span>
+                <span class="sidebar-rate-val">3% + 1%</span>
               </div>
               <div class="sidebar-rate-row rebate-row">
                 <span>👩 Female Sole Owner</span>
@@ -994,6 +982,32 @@
               statutory protection if the builder defaults.</p>
           </div>
         </article>
+
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-num">Guide 04</div>
+            <h3>Maharashtra Stamp Duty Guide 2026: Rates, Metro Cess &amp; Calculator</h3>
+          </div>
+          <div class="guide-body">
+            <p>Comprehensive 2026 rate manual for residential property in Maharashtra: 6% Mumbai BMC limits vs 7% Pune, Thane, and Nagpur corporations. Breakdown of the 1% Metro Cess, Local Body Tax (LBT), women's sole ownership concessions, and the ₹30,000 registration fee cap.</p>
+            <div style="margin-top:1.25rem;">
+              <a href="/maharashtra/maharashtra-stamp-duty-guide-2026/" class="guide-card-cta">Read Complete Guide →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-card-header">
+            <div class="guide-num">Guide 05</div>
+            <h3>Stamp Duty and Registration Charges in Thane (2026 Guide)</h3>
+          </div>
+          <div class="guide-body">
+            <p>Detailed guide on Thane Municipal Corporation (TMC) 7% male / 6% female rates versus Gram Panchayat rural 3% / 2% jurisdictions. Step-by-step verification using 7/12 extracts, property cards, eASR Ready Reckoner lookups, and worked calculation examples.</p>
+            <div style="margin-top:1.25rem;">
+              <a href="/maharashtra/thane-stamp-duty-registration-guide-2026/" class="guide-card-cta">Read Complete Guide →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1001,12 +1015,12 @@
     <div class="legal-disclaimer" id="legalDisclaimer">
       <div class="disclaimer-header">
         <div class="disc-icon">⚖️</div>
-        <h3>Legal &amp; Accuracy Disclaimer <span id="disclaimerDateSpan"></span></h3>
+        <h3>Legal &amp; Accuracy Disclaimer</h3>
       </div>
       <div class="disclaimer-grid">
         <div class="disc-item">
           <div class="disc-dot"></div>
-          <p>All figures are <b>estimates only</b>, based on 2025-2026 Ready Reckoner rates and Maharashtra Stamp Act.
+          <p>All figures are <b>estimates only</b>, based on FY 2026-27 Ready Reckoner rates and Maharashtra Stamp Act.
             Final charges are determined by the concerned Sub-Registrar's office.</p>
         </div>
         <div class="disc-item">
@@ -1047,17 +1061,26 @@
       </div>
     </div>
 
+    <section aria-label="Maharashtra City Calculators" style="max-width: 1120px; margin: 1.5rem auto; padding: 1.25rem; background: #fff; border: 1px solid var(--border, #e2ddd2); border-radius: 10px;">
+      <h2 style="margin-top: 0; font-size: 1.1rem; color: var(--forest, #1b4332);">Maharashtra City Calculators &amp; Gift Deed Guide</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.75rem;">
+        <a href="/maharashtra/thane-stamp-duty-registration-guide-2026/" style="display: block; padding: 0.75rem 1rem; background: var(--cream, #f9f7f2); border: 1px solid var(--border, #e2ddd2); border-radius: 8px; text-decoration: none; color: var(--ink, #1f2937); font-weight: 600;">Thane Stamp Duty Calculator (7% / 6%) →</a>
+        <a href="/blogs/mumbai-stamp-duty-2026/" style="display: block; padding: 0.75rem 1rem; background: var(--cream, #f9f7f2); border: 1px solid var(--border, #e2ddd2); border-radius: 8px; text-decoration: none; color: var(--ink, #1f2937); font-weight: 600;">Mumbai Stamp Duty Calculator (6% / 5%) →</a>
+        <a href="/stamp-duty-registration-charges-pune/" style="display: block; padding: 0.75rem 1rem; background: var(--cream, #f9f7f2); border: 1px solid var(--border, #e2ddd2); border-radius: 8px; text-decoration: none; color: var(--ink, #1f2937); font-weight: 600;">Pune Stamp Duty &amp; e-ASR Calculator →</a>
+        <a href="/blogs/gift-deed-stamp-duty-maharashtra-2026/" style="display: block; padding: 0.75rem 1rem; background: var(--cream, #f9f7f2); border: 1px solid var(--border, #e2ddd2); border-radius: 8px; text-decoration: none; color: var(--ink, #1f2937); font-weight: 600;">Maharashtra Gift Deed Calculator (Art. 34) →</a>
+      </div>
+    </section>
+
     <footer>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="/about.html">About Us</a>
         <a href="/contact-us.html">Contact Us</a>
     <a href="/blogs/">Blogs</a>
-        <a href="/guides/">Guides</a>
         <a href="/privacy-policy.html">Privacy Policy</a>
         <a href="/disclaimer.html">Disclaimer</a>
         <a href="/terms.html">Terms of Use</a>
       </nav>
-      <p id="footerLine1">Rates as per <b>Maharashtra Stamp Act &amp; IGR Maharashtra ASR 2025-2026</b>. For official
+      <p id="footerLine1">Rates as per <b>Maharashtra Stamp Act &amp; IGR Maharashtra ASR FY 2026-27</b>. For official
         Ready Reckoner rates, visit <a href="https://igrmaharashtra.gov.in" target="_blank"
           rel="noopener">igrmaharashtra.gov.in</a></p>
       <p style="margin-top:0.4rem;" id="footerLine2">© 2026 StampDutyCalc.in · <a
@@ -1067,103 +1090,8 @@
     </footer>
   </main>
 
-  <!-- Modals -->
-  <div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true"
-    onclick="if(event.target===this)closeModal('privacyModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3>Privacy Policy</h3><button class="modal-close" onclick="closeModal('privacyModal')"
-          aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <p><b>Effective Date:</b> 1 April 2025 &nbsp;|&nbsp; <b>Website:</b> StampDutyCalc.in</p>
-        <h4>1. Information We Collect</h4>
-        <p>StampDutyCalc.in is a free, client-side calculator. <b>We do not collect, store, or transmit any personal
-            data</b> you enter into the calculator. All calculations are performed entirely within your browser.</p>
-        <h4>2. Cookies &amp; Google AdSense</h4>
-        <p>This website uses cookies for analytics (Google Analytics) and advertising (Google AdSense). Google AdSense
-          may use cookies to serve ads based on your prior visits. You may opt out at <a
-            href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</p>
-        <h4>3. WhatsApp / Third-Party Links</h4>
-        <p>Clicking the "WhatsApp" button opens WhatsApp on your device. Any conversation is subject to WhatsApp's own
-          privacy policy. We do not receive or store data exchanged via WhatsApp.</p>
-        <h4>4. Contact</h4>
-        <p>For privacy queries, contact us via the WhatsApp button or <a
-            href="mailto:admin@stampdutycalc.in">admin@stampdutycalc.in</a>.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="disclaimerModal" role="dialog" aria-modal="true"
-    onclick="if(event.target===this)closeModal('disclaimerModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3>Disclaimer</h3><button class="modal-close" onclick="closeModal('disclaimerModal')"
-          aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <h4>For Informational Purposes Only</h4>
-        <p>Estimates provided by StampDutyCalc.in are based on published rates under the <b>Maharashtra Stamp Act</b>
-          and are for general informational purposes only. They do not constitute legal, financial, or professional
-          advice.</p>
-        <h4>No Guarantee of Accuracy</h4>
-        <p>Stamp duty rates, Metro Cess, LBT, and registration fees are subject to change by the Government of
-          Maharashtra. The final amount is determined by the concerned Sub-Registrar's office based on official Ready
-          Reckoner rates.</p>
-        <h4>Verify with Official Sources</h4>
-        <p>Always verify charges with a licensed document writer or at the official IGR Maharashtra portal: <a
-            href="https://igrmaharashtra.gov.in" target="_blank" rel="noopener">igrmaharashtra.gov.in</a> and GRAS
-          portal: <a href="https://gras.mahakosh.gov.in" target="_blank" rel="noopener">gras.mahakosh.gov.in</a>.</p>
-        <h4>Not a Government Website</h4>
-        <p>StampDutyCalc.in is an independent, private website and is <b>not affiliated with</b> IGR Maharashtra, the
-          Maharashtra Stamp Department, or any other government body.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="aboutModal" role="dialog" aria-modal="true"
-    onclick="if(event.target===this)closeModal('aboutModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3>About StampDutyCalc.in</h3><button class="modal-close" onclick="closeModal('aboutModal')"
-          aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <h4>Who We Are</h4>
-        <p><strong>StampDutyCalc.in</strong> is an independent, free-to-use calculator for property buyers and sellers
-          in Maharashtra. We are not a government website.</p>
-        <h4>Our Mission</h4>
-        <p>Stamp duty in Maharashtra is complex — rates vary by city, zone, gender, deed type, and cess applicability.
-          Our mission is to give every property buyer clear, accurate, and up-to-date information before they visit the
-          Sub-Registrar's office.</p>
-        <h4>How We Fund This Site</h4>
-        <p>StampDutyCalc.in is a free service supported by Google AdSense advertising. We do not charge users for
-          calculator access.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true"
-    onclick="if(event.target===this)closeModal('contactModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3>Contact Us</h3><button class="modal-close" onclick="closeModal('contactModal')"
-          aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <h4>Get in Touch</h4>
-        <p>We welcome feedback, rate corrections, and partnership enquiries.</p>
-        <h4>📧 Email</h4>
-        <p><a href="mailto:admin@stampdutycalc.in">admin@stampdutycalc.in</a> — we aim to respond within 2 business
-          days.</p>
-        <h4>📋 Rate Corrections</h4>
-        <p>If a rate appears incorrect, email us with the area, IGR notification reference, and the rate you found on
-          the official portal. We verify all corrections before updating.</p>
-      </div>
-    </div>
-  </div>
-
     <!-- Simplified Static Architecture -->
+  <script src="/assets/js/config/contacts.js"></script>
   <script src="/assets/js/common.js"></script>
   <script src="/assets/js/calculators/maharashtra.js"></script>
 </body>

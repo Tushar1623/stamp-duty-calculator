@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /tests/
+Disallow: /new/
+Disallow: /Articles/
+Disallow: /west-bengal/West%20Bengal%20articles/
+Disallow: /maharashtra/Maharashtra%20articles/
+Disallow: /delhi/Delhincr%20articles/
 
 Sitemap: https://stampdutycalc.in/sitemap.xml

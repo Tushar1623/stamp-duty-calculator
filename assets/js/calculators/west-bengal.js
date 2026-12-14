@@ -18,8 +18,12 @@
   const WB_RATES = {
     BASE_DUTY: { urban: 0.06, rural: 0.05 },
     SURCHARGE: { threshold: 10000000, rate: 0.01 },
-    GENDER_REBATE: { female: 0.01, joint: 0.01, male: 0.00 },
-    REGISTRATION_FEE: { standardRate: 0.011, poaFlat: 200 },
+    // Verified against IGR West Bengal (https://wbregistration.gov.in) on 2026-12-06:
+    // West Bengal does not offer a gender-based stamp duty concession.
+    GENDER_REBATE: { female: 0.00, joint: 0.00, male: 0.00 },
+    // Verified against IGR WB Table of Fees, Article A(1) (https://wbregistration.gov.in) on 2026-12-06:
+    // Statutory registration fee for sale/gift deeds is 1% of market value.
+    REGISTRATION_FEE: { standardRate: 0.01, poaFlat: 200 },
     DEEDS: {
       sale: { isStandard: true, dutyType: 'percentage', regType: 'percentage' },
       gift_relative: { isStandard: false, flatDutyRate: 0.005, exemptFromSurcharge: true, exemptFromGenderRebate: true, regType: 'percentage' },
@@ -41,10 +45,10 @@
   const T = {
     en: {
       headerCta: "Calculate Now ↓",
-      heroBadge: "West Bengal · 2025-2026 · Current Rates",
+      heroBadge: "West Bengal · FY 2026-27 · Current Rates",
       heroH1: 'Calculate <em>Stamp Duty</em><br>&amp; Registration in WB',
       heroSub: "Instant, accurate calculations for all areas — Kolkata, New Town, Salt Lake, Rajarhat &amp; more.",
-      pill1: "✓ Urban & Rural Rates", pill2: "✓ Surcharge on ₹1Cr+", pill3: "✓ Registration 1.1%", pill4: "✓ Free Forever",
+      pill1: "✓ Urban & Rural Rates", pill2: "✓ Surcharge on ₹1Cr+", pill3: "✓ Registration 1%", pill4: "✓ Free Forever",
       calcTitle: "West Bengal Property Calculator",
       btnUrban: "🏙️ Urban / Municipal", btnRural: "🌾 Rural / Panchayat",
       labelArea: "Area / Locality", areaPlaceholder: "— Select Area —",
@@ -72,25 +76,23 @@
       acc3Title: "❓ How is Stamp Duty calculated in WB?",
       acc4Title: "💰 Can I save on Stamp Duty in West Bengal?",
       acc1Note: "Registration fee is calculated on Market Value. The 1% surcharge applies on stamp duty only when property value exceeds ₹1 Crore.",
-      acc2Note: "⚠️ <b>Note on Surcharge:</b> Even in Rural areas, properties above ₹1 Crore attract 5% + 1% surcharge = <b>6% effective stamp duty</b>. The surcharge applies to stamp duty only — Registration Fee (1.1%) is unaffected.",
-      acc3Html: `<p><b>Step 1:</b> Determine if your property is in a Municipal (Urban) or Panchayat (Rural) area.</p><p style="margin-top:0.5rem;"><b>Step 2:</b> Identify the higher of Market Value and Agreement Value. Stamp duty is always charged on the higher figure.</p><p style="margin-top:0.5rem;"><b>Step 3:</b> Apply base rate — 6% (Urban) or 5% (Rural). Add 1% surcharge if value exceeds ₹1 Crore.</p><p style="margin-top:0.5rem;"><b>Step 4:</b> Add Registration Fee of 1.1% of Market Value.</p><p style="margin-top:0.5rem;"><b>Step 5:</b> Total = Stamp Duty + Registration Fee. This is paid at the Sub-Registrar's office or via eStamp.</p><div class="mutation-callout"><div class="mc-head">📌 After Registration: Don't Forget Mutation <span class="mc-badge">Important</span></div><p>Registration transfers legal ownership — but your name won't appear in government land records until you complete <b>Mutation (নামজারি)</b>. This is a separate process:</p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.25rem;"><b>Rural / Panchayat land:</b> Apply at the <b>BL&amp;LRO</b> (Block Land &amp; Land Reforms Office).</li><li style="margin-bottom:0.25rem;"><b>Urban / Municipal property:</b> Apply at your local <b>Municipality / Corporation</b>.</li><li style="margin-bottom:0.25rem;">Mutation is required for property tax records, future resale, and home loan purposes.</li><li>Skipping mutation can cause legal and financial complications for the new owner.</li></ul></div>`,
-      acc4Html: `<p><b>Rebates available:</b></p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.3rem;"><b>Women buyers:</b> Some municipalities offer reduced duty for properties in a woman's name.</li><li style="margin-bottom:0.3rem;"><b>First-time homebuyers:</b> Check state housing scheme notifications for applicable rebates.</li><li style="margin-bottom:0.3rem;"><b>Gifted property:</b> Stamp duty is lower for gifts between blood relatives.</li><li style="margin-bottom:0.3rem;"><b>eStamp:</b> No additional fee over standard rates.</li></ul><p style="margin-top:0.6rem;">Always consult a licensed document writer registered with IGR Bengal for exemption eligibility.</p>`,
-      footerLine1: 'Rates as per <b>West Bengal Stamp (Amendment) Act, 2025-2026</b>. For official circle rates, visit <a href="https://wbregistration.gov.in" target="_blank" rel="noopener">wbregistration.gov.in</a>',
+      acc2Note: "⚠️ <b>Note on Surcharge:</b> Even in Rural areas, properties above ₹1 Crore attract 5% + 1% surcharge = <b>6% effective stamp duty</b>. The surcharge applies to stamp duty only — Registration Fee (1%) is unaffected.",
+      acc3Html: `<p><b>Step 1:</b> Determine if your property is in a Municipal (Urban) or Panchayat (Rural) area.</p><p style="margin-top:0.5rem;"><b>Step 2:</b> Identify the higher of Market Value and Agreement Value. Stamp duty is always charged on the higher figure.</p><p style="margin-top:0.5rem;"><b>Step 3:</b> Apply base rate — 6% (Urban) or 5% (Rural). Add 1% surcharge if value exceeds ₹1 Crore.</p><p style="margin-top:0.5rem;"><b>Step 4:</b> Add Registration Fee of 1% of Market Value.</p><p style="margin-top:0.5rem;"><b>Step 5:</b> Total = Stamp Duty + Registration Fee. This is paid at the Sub-Registrar's office or via eStamp.</p><div class="mutation-callout"><div class="mc-head">📌 After Registration: Don't Forget Mutation <span class="mc-badge">Important</span></div><p>Registration transfers legal ownership — but your name won't appear in government land records until you complete <b>Mutation (নামজারি)</b>. This is a separate process:</p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.25rem;"><b>Rural / Panchayat land:</b> Apply at the <b>BL&amp;LRO</b> (Block Land &amp; Land Reforms Office).</li><li style="margin-bottom:0.25rem;"><b>Urban / Municipal property:</b> Apply at your local <b>Municipality / Corporation</b>.</li><li style="margin-bottom:0.25rem;">Mutation is required for property tax records, future resale, and home loan purposes.</li><li>Skipping mutation can cause legal and financial complications for the new owner.</li></ul></div>`,
+      acc4Html: `<p><b>Statutory exemptions available:</b></p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.3rem;"><b>Buyer gender:</b> West Bengal does not currently offer a stamp duty concession based on buyer gender.</li><li style="margin-bottom:0.3rem;"><b>Gifted property:</b> Stamp duty is 0.5% flat for gifts between blood relatives.</li><li style="margin-bottom:0.3rem;"><b>eStamp:</b> No additional fee over standard rates.</li></ul><p style="margin-top:0.6rem;">Always consult a licensed document writer registered with IGR Bengal for exemption eligibility.</p>`,
+      footerLine1: 'Rates as per <b>West Bengal Stamp (Amendment) Act, FY 2026-27</b>. For official circle rates, visit <a href="https://wbregistration.gov.in" target="_blank" rel="noopener">wbregistration.gov.in</a>',
       footerLine2: '© 2026 StampDutyCalc.in · <a href="/privacy-policy.html">Privacy</a> · <a href="/disclaimer.html">Disclaimer</a> · Not legal advice',
       zoneUrban: "Urban (Municipal)", zoneRural: "Rural (Panchayat)",
       numCrore: "Crore", numLakh: "Lakh", numThousand: "Thousand", numPrefix: "= ₹ ",
       deedLabel: { sale: "Sale Deed", gift_relative: "Gift Deed (Blood Relative)", gift_other: "Gift Deed (Non-Relative)", poa: "Power of Attorney (General)" },
       deedNote: {
         sale: null,
-        gift_relative: "⚠️ Gift to blood relative: Stamp duty is 0.5% (flat) — no surcharge applies regardless of value. Registration fee remains 1.1%. Eligible relatives: spouse, parent, child, sibling, grandchild.",
+        gift_relative: "⚠️ Gift to blood relative: Stamp duty is 0.5% (flat) — no surcharge applies regardless of value. Registration fee remains 1%. Eligible relatives: spouse, parent, child, sibling, grandchild.",
         gift_other: "📋 Gift to non-relative: Standard stamp duty rates apply — same as Sale Deed.",
         poa: "📋 General POA: stamp duty ₹1,000 flat + ₹200 registration flat. Property value is for reference only."
       },
       labelGender: 'Buyer Type',
-      genderMale: 'Male', genderFemale: 'Female', genderJoint: 'Joint',
-      genderRebateTag: '−1%',
-      genderRebateText: 'Women buyers receive a 1% stamp duty rebate in West Bengal — Urban rate: 5% (instead of 6%), Rural rate: 4% (instead of 5%). Applies to Sale Deeds and non-relative Gift Deeds. Joint ownership: rebate applies when the primary buyer is female.',
-      brGenderRebate: 'Women Buyer Rebate (−1%)',
+      genderMale: 'Individual', genderJoint: 'Joint',
+      genderPlainNote: 'West Bengal does not currently offer a stamp duty concession based on buyer gender.',
       floatCalcBtn: "⚡ Calculate",
       copyHeader: "West Bengal Stamp Duty Estimate (StampDutyCalc.in)",
       lDeed: "Deed Type", lVal: "Property Value", lZone: "Zone", lDuty: "Stamp Duty", lReg: "Registration Fee", lTotal: "TOTAL",
@@ -99,11 +101,11 @@
       editorialHeading: 'West Bengal Property Registration — Guides &amp; Resources',
       editorialSub: 'In-depth articles curated by West Bengal property professionals to help you navigate stamp duty, IGR portal, and registration with confidence.',
       guideNum1: 'Guide 01', guideNum2: 'Guide 02', guideNum3: 'Guide 03',
-      guideTitle1: 'Understanding Circle Rates in West Bengal: A 2025-2026 Perspective',
+      guideTitle1: 'Understanding Circle Rates in West Bengal: A FY 2026-27 Perspective',
       guideTitle2: 'Step-by-Step Guide to the IGR West Bengal Portal (wbregistration.gov.in)',
       guideTitle3: 'Common Mistakes to Avoid During Property Registration in Kolkata',
       acc5Title: "📋 Comprehensive Document Checklist",
-      acc5Html: `<div class="checklist-wrap"><div class="cl-section"><div class="cl-section-head"><span>1 — Identity &amp; KYC</span><span class="cl-section-note">Buyer · Seller · Witnesses</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>Aadhaar Card:</b> Original + 2 self-attested photocopies per party. Crucial for biometric verification at the ADSR office.</span></li><li><span class="cl-box"></span><span><b>PAN Card:</b> Original + 2 copies. Mandatory for transactions above ₹5 Lakhs.</span></li><li><span class="cl-box"></span><span><b>Passport Photos:</b> 3 recent colour photos (white background) for each party.</span></li><li><span class="cl-box"></span><span><b>Witnesses:</b> Two adults with their own Aadhaar &amp; PAN cards.</span></li><li><span class="cl-box"></span><span><b>Power of Attorney (if applicable):</b> Original registered POA if signing on behalf of a party.</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>2 — The Property "Paper Trail"</span><span class="cl-section-note">Verify before deed drafting</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>Mother Deed (দলিল):</b> Copies of ownership documents for the last 30 years.</span></li><li><span class="cl-box"></span><span><b>Record of Rights — Parcha / Khatian (খতিয়ান):</b> Verified status from the Banglarbhumi portal.</span></li><li><span class="cl-box"></span><span><b>Mutation Certificate (নামজারি):</b> Confirms the Seller is the current recorded owner in Govt. records.</span></li><li><span class="cl-box"></span><span><b>Latest Property Tax Receipt:</b> Up-to-date KMC / Municipality / Panchayat tax paid receipt.</span></li><li><span class="cl-box"></span><span><b>Land Conversion Certificate:</b> Required if land was converted (e.g., Sali to Bastu).</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>3 — Apartments &amp; Projects</span><span class="cl-section-note">Flats &amp; gated communities only</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>Sanctioned Building Plan:</b> Approved by KMC / HIDCO / NKDA or local Municipality.</span></li><li><span class="cl-box"></span><span><b>Completion / Occupancy Certificate (CC/OC):</b> Required if the building is complete.</span></li><li><span class="cl-box"></span><span><b>WBHIRA / WBRERA Registration:</b> Confirm the project is registered with the state housing authority.</span></li><li><span class="cl-box"></span><span><b>NOC from Society / Association:</b> If applicable — obtain before deed drafting.</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>4 — Financial Compliance &amp; Govt. Dues</span><span class="cl-section-note">All paid via GRIPS portal</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>E-Assessment Slip:</b> Query Number generated from wbregistration.gov.in portal.</span></li><li><span class="cl-box"></span><span><b>Stamp Duty Payment Receipt:</b> Generated via the GRIPS portal after payment.</span></li><li><span class="cl-box"></span><span><b>Registration Fee Receipt:</b> Also generated via the GRIPS portal.</span></li><li><span class="cl-box"></span><span><b>TDS Receipt — Form 26QB:</b> Mandatory 1% TDS proof if property value is ₹50 Lakhs or more.</span></li></ul></div></div><div class="cl-dl-strip" style="margin-top:0.85rem;"><div class="cl-dl-icon">📄</div><div class="cl-dl-text"><strong>The 2026 WB Property Registration Checklist (PDF)</strong><p>Printable version with all 5 sections, Day-of-Registration guide &amp; Mutation reminder.</p></div><a href="#" class="cl-dl-btn">⬇ Get PDF</a></div>`,
+      acc5Html: `<div class="checklist-wrap"><div class="cl-section"><div class="cl-section-head"><span>1 — Identity &amp; KYC</span><span class="cl-section-note">Buyer · Seller · Witnesses</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>Aadhaar Card:</b> Original + 2 self-attested photocopies per party. Crucial for biometric verification at the ADSR office.</span></li><li><span class="cl-box"></span><span><b>PAN Card:</b> Original + 2 copies. Mandatory for transactions above ₹5 Lakhs.</span></li><li><span class="cl-box"></span><span><b>Passport Photos:</b> 3 recent colour photos (white background) for each party.</span></li><li><span class="cl-box"></span><span><b>Witnesses:</b> Two adults with their own Aadhaar &amp; PAN cards.</span></li><li><span class="cl-box"></span><span><b>Power of Attorney (if applicable):</b> Original registered POA if signing on behalf of a party.</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>2 — The Property "Paper Trail"</span><span class="cl-section-note">Verify before deed drafting</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>Mother Deed (দলিল):</b> Copies of ownership documents for the last 30 years.</span></li><li><span class="cl-box"></span><span><b>Record of Rights — Parcha / Khatian (খতিয়ান):</b> Verified status from the Banglarbhumi portal.</span></li><li><span class="cl-box"></span><span><b>Mutation Certificate (নামজারি):</b> Confirms the Seller is the current recorded owner in Govt. records.</span></li><li><span class="cl-box"></span><span><b>Latest Property Tax Receipt:</b> Up-to-date KMC / Municipality / Panchayat tax paid receipt.</span></li><li><span class="cl-box"></span><span><b>Land Conversion Certificate:</b> Required if land was converted (e.g., Sali to Bastu).</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>3 — Apartments &amp; Projects</span><span class="cl-section-note">Flats &amp; gated communities only</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>Sanctioned Building Plan:</b> Approved by KMC / HIDCO / NKDA or local Municipality.</span></li><li><span class="cl-box"></span><span><b>Completion / Occupancy Certificate (CC/OC):</b> Required if the building is complete.</span></li><li><span class="cl-box"></span><span><b>WBHIRA / WBRERA Registration:</b> Confirm the project is registered with the state housing authority.</span></li><li><span class="cl-box"></span><span><b>NOC from Society / Association:</b> If applicable — obtain before deed drafting.</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>4 — Financial Compliance &amp; Govt. Dues</span><span class="cl-section-note">All paid via GRIPS portal</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>E-Assessment Slip:</b> Query Number generated from wbregistration.gov.in portal.</span></li><li><span class="cl-box"></span><span><b>Stamp Duty Payment Receipt:</b> Generated via the GRIPS portal after payment.</span></li><li><span class="cl-box"></span><span><b>Registration Fee Receipt:</b> Also generated via the GRIPS portal.</span></li><li><span class="cl-box"></span><span><b>TDS Receipt — Form 26QB:</b> Mandatory 1% TDS proof if consideration or stamp duty value is ₹50 lakh or more (Section 194-IA, Income-tax Act, 1961 / Section 393(1) Table Sl. No. 3(i), Income-tax Act, 2025), deposited within 30 days from the end of the month of deduction (Rule 30(2A)).</span></li></ul></div></div>`,
       hidcoAccTitle: '🏛️ New Town (Rajarhat) HIDCO/NKDA Transfer Fees &amp; Leasehold Rules',
       hidcoWarningHead: '⚠️ New Town Buyers — Read This Before Signing.',
       hidcoWhyDiff: '<strong>Why is this different?</strong> WBHIDCO (West Bengal Housing Infrastructure Development Corporation) originally allotted New Town plots on a <strong>99-year leasehold</strong> basis. Every time a leasehold property changes hands, both HIDCO and NKDA have approval and fee roles that sit <em>on top of</em> standard stamp duty and registration.',
@@ -111,7 +113,7 @@
       hidcoLeaseholdNote: '<strong>🔄 Leasehold-to-Freehold Conversion (January 2023 Scheme):</strong> The WB Government launched a one-time conversion scheme. Apply at <strong>leaseholdtofreeholdwb.com</strong> — this portal is part of the WB e-District ecosystem; existing WB e-District login credentials work here too.',
       hidcoChecklistHead: '<strong>✅ Buyer\'s Checklist for New Town Properties:</strong>',
       hidcoChecklistUl: `<li>Verify whether the property is <b>already freehold</b> (if converted, no HIDCO NOC is required)</li><li>Confirm <b>no dues are outstanding to HIDCO</b> before paying any token amount</li><li>Obtain the HIDCO NOC <em>before</em> visiting the Sub-Registrar's office</li><li>Pay the <b>NKDA Transfer Fee</b> after registration</li><li>Complete <b>Mutation (নামজারি) at NKDA</b> for properties within New Town limits — not at the BL&amp;LRO</li>`,
-      newTownAATitle: '📍 Circle Rate Guide — New Town (Rajarhat) 2025-2026 <span class="mc-badge">High-Demand Zone</span>',
+      newTownAATitle: '📍 Circle Rate Guide — New Town (Rajarhat) FY 2026-27 <span class="mc-badge">High-Demand Zone</span>',
       newTownAAList: `<li style="margin-bottom:0.25rem;"><b>Action Area I (AA-I)</b> — DLF, Unitech, Eco Space corridor: ₹5,500–₹9,500/sq.ft — Premium zone, highest circle rates in New Town.</li><li style="margin-bottom:0.25rem;"><b>Action Area II (AA-II)</b> — Biswa Bangla Gate, Tata Cancer Hospital area: ₹4,800–₹8,200/sq.ft.</li><li style="margin-bottom:0.25rem;"><b>Action Area III (AA-III)</b> — Airport-adjacent zones: ₹3,500–₹6,500/sq.ft.</li><li><b>HIDCO Leasehold Plots:</b> Rates vary by mouza — check wbregistration.gov.in for the specific mouza name.</li>`,
       newTownAAStampNote: 'Stamp duty on New Town properties is <b>6% (Urban)</b>. Above ₹1 Crore a <b>1% surcharge</b> applies, making the effective stamp duty <b>7%</b>. Always enter the IGR Circle Rate for your specific Action Area (AA) on the IGR portal for an accurate figure.'
     },
@@ -121,7 +123,7 @@
       heroBadge: "পশ্চিমবঙ্গ · ২০২৫-২০২৬ · বর্তমান রেট",
       heroH1: 'পশ্চিমবঙ্গে <em>স্ট্যাম্প ডিউটি</em><br>ও রেজিস্ট্রেশন হিসাব করুন',
       heroSub: "তাৎক্ষণিক ও নির্ভুল হিসাব — কলকাতা, নিউ টাউন, সল্টলেক, রাজারহাট সহ সব এলাকার জন্য।",
-      pill1: "✓ শহর ও গ্রামের রেট", pill2: "✓ ₹১ কোটির বেশিতে সারচার্জ", pill3: "✓ রেজিস্ট্রেশন ১.১%", pill4: "✓ সম্পূর্ণ বিনামূল্যে",
+      pill1: "✓ শহর ও গ্রামের রেট", pill2: "✓ ₹১ কোটির বেশিতে সারচার্জ", pill3: "✓ রেজিস্ট্রেশন ১%", pill4: "✓ সম্পূর্ণ বিনামূল্যে",
       calcTitle: "পশ্চিমবঙ্গ সম্পত্তি ক্যালকুলেটর",
       btnUrban: "🏙️ শহর / পৌরসভা", btnRural: "🌾 গ্রামীণ / পঞ্চায়েত",
       labelArea: "এলাকা / অঞ্চল", areaPlaceholder: "— এলাকা বেছে নিন —",
@@ -149,9 +151,9 @@
       acc3Title: "❓ পশ্চিমবঙ্গে স্ট্যাম্প ডিউটি কীভাবে হিসাব হয়?",
       acc4Title: "💰 পশ্চিমবঙ্গে কি স্ট্যাম্প ডিউটি বাঁচানো সম্ভব?",
       acc1Note: "রেজিস্ট্রেশন ফি বাজার মূল্যের উপর নির্ধারিত হয়। সম্পত্তির মূল্য ₹১ কোটি ছাড়ালে শুধুমাত্র স্ট্যাম্প ডিউটির উপর ১% সারচার্জ প্রযোজ্য।",
-      acc2Note: "⚠️ <b>সারচার্জ প্রসঙ্গে:</b> গ্রামীণ এলাকায়ও ₹১ কোটির বেশি সম্পত্তিতে ৫% + ১% সারচার্জ = <b>মোট ৬% স্ট্যাম্প ডিউটি</b>। সারচার্জ শুধু স্ট্যাম্প ডিউটিতে — রেজিস্ট্রেশন ফি (১.১%) অপরিবর্তিত।",
-      acc3Html: `<p><b>ধাপ ১:</b> আপনার সম্পত্তি পৌরসভা (শহর) নাকি পঞ্চায়েত (গ্রামীণ) এলাকায় তা নির্ধারণ করুন।</p><p style="margin-top:0.5rem;"><b>ধাপ ২:</b> বাজার মূল্য ও চুক্তি মূল্যের মধ্যে যেটি বেশি তা চিহ্নিত করুন।</p><p style="margin-top:0.5rem;"><b>ধাপ ৩:</b> মূল হার — ৬% (শহর) বা ৫% (গ্রামীণ)। মূল্য ₹১ কোটি ছাড়ালে অতিরিক্ত ১% সারচার্জ।</p><p style="margin-top:0.5rem;"><b>ধাপ ৪:</b> বাজার মূল্যের ১.১% রেজিস্ট্রেশন ফি যোগ করুন।</p><p style="margin-top:0.5rem;"><b>ধাপ ৫:</b> মোট = স্ট্যাম্প ডিউটি + রেজিস্ট্রেশন ফি। সাব-রেজিস্ট্রার অফিসে বা ই-স্ট্যাম্পের মাধ্যমে পরিশোধ করুন।</p><div class="mutation-callout"><div class="mc-head">📌 রেজিস্ট্রেশনের পর: মিউটেশন (নামজারি) ভুলবেন না <span class="mc-badge">জরুরি</span></div><p>রেজিস্ট্রেশন আইনি মালিকানা হস্তান্তর করে — কিন্তু মিউটেশন না হওয়া পর্যন্ত সরকারি রেকর্ডে আপনার নাম উঠবে না।</p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.25rem;"><b>গ্রামীণ / পঞ্চায়েত জমি:</b> <b>BL&amp;LRO অফিসে</b> (ব্লক ভূমি ও ভূমি সংস্কার অফিস) আবেদন করুন।</li><li style="margin-bottom:0.25rem;"><b>শহর / পৌরসভা সম্পত্তি:</b> স্থানীয় <b>পৌরসভা / কর্পোরেশনে</b> আবেদন করুন।</li><li style="margin-bottom:0.25rem;">সম্পত্তি কর, ভবিষ্যৎ বিক্রয় ও হোম লোনের জন্য মিউটেশন আবশ্যক।</li><li>মিউটেশন না করলে নতুন মালিকের আইনি ও আর্থিক জটিলতা হতে পারে।</li></ul></div>`,
-      acc4Html: `<p><b>উপলব্ধ ছাড়:</b></p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.3rem;"><b>মহিলা ক্রেতা:</b> কিছু পৌরসভায় মহিলার নামে নিবন্ধিত সম্পত্তিতে হ্রাসকৃত হার।</li><li style="margin-bottom:0.3rem;"><b>প্রথমবার ক্রেতা:</b> রাজ্য আবাসন প্রকল্পের বিজ্ঞপ্তি দেখুন।</li><li style="margin-bottom:0.3rem;"><b>উপহার সম্পত্তি:</b> নিকট আত্মীয়দের মধ্যে দানে স্ট্যাম্প ডিউটি কম।</li><li style="margin-bottom:0.3rem;"><b>ই-স্ট্যাম্প:</b> স্বাভাবিক হারের বাইরে কোনো অতিরিক্ত ফি নেই।</li></ul><p style="margin-top:0.6rem;">ছাড়ের যোগ্যতার জন্য IGR বেঙ্গলে নিবন্ধিত দলিল লেখকের পরামর্শ নিন।</p>`,
+      acc2Note: "⚠️ <b>সারচার্জ প্রসঙ্গে:</b> গ্রামীণ এলাকায়ও ₹১ কোটির বেশি সম্পত্তিতে ৫% + ১% সারচার্জ = <b>মোট ৬% স্ট্যাম্প ডিউটি</b>। সারচার্জ শুধু স্ট্যাম্প ডিউটিতে — রেজিস্ট্রেশন ফি (১%) অপরিবর্তিত।",
+      acc3Html: `<p><b>ধাপ ১:</b> আপনার সম্পত্তি পৌরসভা (শহর) নাকি পঞ্চায়েত (গ্রামীণ) এলাকায় তা নির্ধারণ করুন।</p><p style="margin-top:0.5rem;"><b>ধাপ ২:</b> বাজার মূল্য ও চুক্তি মূল্যের মধ্যে যেটি বেশি তা চিহ্নিত করুন।</p><p style="margin-top:0.5rem;"><b>ধাপ ৩:</b> মূল হার — ৬% (শহর) বা ৫% (গ্রামীণ)। মূল্য ₹১ কোটি ছাড়ালে অতিরিক্ত ১% সারচার্জ।</p><p style="margin-top:0.5rem;"><b>ধাপ ৪:</b> বাজার মূল্যের ১% রেজিস্ট্রেশন ফি যোগ করুন।</p><p style="margin-top:0.5rem;"><b>ধাপ ৫:</b> মোট = স্ট্যাম্প ডিউটি + রেজিস্ট্রেশন ফি। সাব-রেজিস্ট্রার অফিসে বা ই-স্ট্যাম্পের মাধ্যমে পরিশোধ করুন।</p><div class="mutation-callout"><div class="mc-head">📌 রেজিস্ট্রেশনের পর: মিউটেশন (নামজারি) ভুলবেন না <span class="mc-badge">জরুরি</span></div><p>রেজিস্ট্রেশন আইনি মালিকানা হস্তান্তর করে — কিন্তু মিউটেশন না হওয়া পর্যন্ত সরকারি রেকর্ডে আপনার নাম উঠবে না।</p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.25rem;"><b>গ্রামীণ / পঞ্চায়েত জমি:</b> <b>BL&amp;LRO অফিসে</b> (ব্লক ভূমি ও ভূমি সংস্কার অফিস) আবেদন করুন।</li><li style="margin-bottom:0.25rem;"><b>শহর / পৌরসভা সম্পত্তি:</b> স্থানীয় <b>পৌরসভা / কর্পোরেশনে</b> আবেদন করুন।</li><li style="margin-bottom:0.25rem;">সম্পত্তি কর, ভবিষ্যৎ বিক্রয় ও হোম লোনের জন্য মিউটেশন আবশ্যক।</li><li>মিউটেশন না করলে নতুন মালিকের আইনি ও আর্থিক জটিলতা হতে পারে।</li></ul></div>`,
+      acc4Html: `<p><b>উপলব্ধ ছাড়:</b></p><ul style="padding-left:1.1rem;margin-top:0.4rem;"><li style="margin-bottom:0.3rem;"><b>ক্রেতার লিঙ্গ:</b> পশ্চিমবঙ্গে বর্তমানে ক্রেতার লিঙ্গের ভিত্তিতে স্ট্যাম্প ডিউটিতে কোনো ছাড় নেই।</li><li style="margin-bottom:0.3rem;"><b>উপহার সম্পত্তি:</b> নিকট আত্মীয়দের মধ্যে দানে স্ট্যাম্প ডিউটি ০.৫%।</li><li style="margin-bottom:0.3rem;"><b>ই-স্ট্যাম্প:</b> স্বাভাবিক হারের বাইরে কোনো অতিরিক্ত ফি নেই।</li></ul><p style="margin-top:0.6rem;">ছাড়ের যোগ্যতার জন্য IGR বেঙ্গলে নিবন্ধিত দলিল লেখকের পরামর্শ নিন।</p>`,
       footerLine1: 'রেট <b>পশ্চিমবঙ্গ স্ট্যাম্প (সংশোধনী) আইন, ২০২৬</b> অনুযায়ী। সরকারি সার্কেল রেটের জন্য দেখুন <a href="https://wbregistration.gov.in" target="_blank" rel="noopener">wbregistration.gov.in</a>',
       footerLine2: '© ২০২৬ StampDutyCalc.in · <a href="/privacy-policy.html">গোপনীয়তা</a> · <a href="/disclaimer.html">দায়বদ্ধতা</a> · আইনি পরামর্শ নয়',
       zoneUrban: "শহর (পৌরসভা)", zoneRural: "গ্রামীণ (পঞ্চায়েত)",
@@ -159,15 +161,13 @@
       deedLabel: { sale: "বিক্রয় দলিল", gift_relative: "দান দলিল (নিকট আত্মীয়)", gift_other: "দান দলিল (অনাত্মীয়)", poa: "পাওয়ার অফ অ্যাটর্নি (সাধারণ)" },
       deedNote: {
         sale: null,
-        gift_relative: "⚠️ নিকট আত্মীয়কে দান: স্ট্যাম্প ডিউটি ০.৫% (নির্দিষ্ট) — কোনো সারচার্জ প্রযোজ্য নয়। রেজিস্ট্রেশন ফি ১.১%। যোগ্য আত্মীয়: স্বামী/স্ত্রী, পিতা-মাতা, সন্তান, ভাই-বোন, নাতি-নাতনি।",
+        gift_relative: "⚠️ নিকট আত্মীয়কে দান: স্ট্যাম্প ডিউটি ০.৫% (নির্দিষ্ট) — কোনো সারচার্জ প্রযোজ্য নয়। রেজিস্ট্রেশন ফি ১%। যোগ্য আত্মীয়: স্বামী/স্ত্রী, পিতা-মাতা, সন্তান, ভাই-বোন, নাতি-নাতনি।",
         gift_other: "📋 অনাত্মীয়কে দান: সাধারণ বিক্রয় দলিলের সমান স্ট্যাম্প ডিউটি রেট প্রযোজ্য।",
         poa: "📋 সাধারণ POA: স্ট্যাম্প ডিউটি ₹১,০০০ নির্দিষ্ট + রেজিস্ট্রেশন ₹২০০ নির্দিষ্ট। সম্পত্তির মূল্য শুধুমাত্র রেফারেন্সের জন্য।"
       },
       labelGender: 'ক্রেতার ধরন',
-      genderMale: 'পুরুষ', genderFemale: 'মহিলা', genderJoint: 'যৌথ',
-      genderRebateTag: '−১%',
-      genderRebateText: 'পশ্চিমবঙ্গে মহিলা ক্রেতারা স্ট্যাম্প ডিউটিতে ১% ছাড় পান — শহরের হার: ৫% (৬%-এর পরিবর্তে), গ্রামীণ হার: ৪% (৫%-এর পরিবর্তে)। বিক্রয় দলিল ও অনাত্মীয় দান দলিলে প্রযোজ্য। যৌথ মালিকানা: প্রধান ক্রেতা মহিলা হলে ছাড় প্রযোজ্য।',
-      brGenderRebate: 'মহিলা ক্রেতা ছাড় (−১%)',
+      genderMale: 'একক ক্রেতা', genderJoint: 'যৌথ',
+      genderPlainNote: 'পশ্চিমবঙ্গে বর্তমানে ক্রেতার লিঙ্গের ভিত্তিতে স্ট্যাম্প ডিউটিতে কোনো ছাড় নেই।',
       floatCalcBtn: "⚡ হিসাব করুন",
       copyHeader: "পশ্চিমবঙ্গ স্ট্যাম্প ডিউটি আনুমানিক হিসাব (StampDutyCalc.in)",
       lDeed: "দলিলের ধরন", lVal: "সম্পত্তির মূল্য", lZone: "এলাকা", lDuty: "স্ট্যাম্প ডিউটি", lReg: "রেজিস্ট্রেশন ফি", lTotal: "মোট প্রদেয়",
@@ -180,7 +180,7 @@
       guideTitle2: 'IGR পশ্চিমবঙ্গ পোর্টাল (wbregistration.gov.in) ব্যবহারের নির্দেশিকা',
       guideTitle3: 'কলকাতায় সম্পত্তি রেজিস্ট্রেশনের সময় যেসব ভুল এড়িয়ে চলবেন',
       acc5Title: "📋 প্রয়োজনীয় নথিপত্রের চেকলিস্ট",
-      acc5Html: `<div class="checklist-wrap"><div class="cl-section"><div class="cl-section-head"><span>১ — পরিচয়পত্র ও কেওয়াইসি (KYC)</span><span class="cl-section-note">ক্রেতা · বিক্রেতা · সাক্ষী</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>আধার কার্ড:</b> মূল কপি + প্রতি পক্ষের ২ কপি সেলফ-অ্যাটেস্টেড জেরক্স। ADSR অফিসে বায়োমেট্রিকের জন্য জরুরি।</span></li><li><span class="cl-box"></span><span><b>প্যান কার্ড:</b> মূল কপি + ২ কপি জেরক্স। ₹৫ লক্ষের বেশি লেনদেনে বাধ্যতামূলক।</span></li><li><span class="cl-box"></span><span><b>পাসপোর্ট ছবি:</b> প্রতি পক্ষের ৩ কপি সাম্প্রতিক রঙিন ছবি (সাদা ব্যাকগ্রাউন্ড)।</span></li><li><span class="cl-box"></span><span><b>সাক্ষী:</b> নিজস্ব আধার ও প্যান কার্ড সহ দুজন প্রাপ্তবয়স্ক সাক্ষী।</span></li><li><span class="cl-box"></span><span><b>পাওয়ার অফ অ্যাটর্নি (প্রযোজ্য ক্ষেত্রে):</b> মূল রেজিস্টার্ড পিওএ।</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>২ — সম্পত্তির মালিকানা নথি</span><span class="cl-section-note">দলিল লেখার আগে যাচাই করুন</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>মাদার দলিল:</b> বিগত ৩০ বছরের ধারাবাহিক মালিকানার দলিলের কপি।</span></li><li><span class="cl-box"></span><span><b>খতিয়ান / পর্চা:</b> বাংলারভূমি পোর্টাল থেকে যাচাইকৃত রেকর্ড।</span></li><li><span class="cl-box"></span><span><b>মিউটেশন সার্টিফিকেট:</b> বিক্রেতা সরকারি রেকর্ডে বর্তমান মালিক হিসেবে নথিভুক্ত আছেন কি না।</span></li><li><span class="cl-box"></span><span><b>হালনাগাদ ট্যাক্স রসিদ:</b> পুরসভা বা পঞ্চায়েতের আপ-টু-ডেট ট্যাক্স পেমেন্ট রসিদ।</span></li><li><span class="cl-box"></span><span><b>জমি রূপান্তর সার্টিফিকেট:</b> কৃষিজমি বাস্তুতে রূপান্তরের প্রমাণপত্র (যদি প্রযোজ্য হয়)।</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>৩ — ফ্ল্যাট ও আবাসন সংক্রান্ত নথি</span><span class="cl-section-note">শুধুমাত্র ফ্ল্যাট ও গেটেড কমিউনিটি</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>অনুমোদিত বিল্ডিং প্ল্যান:</b> KMC / HIDCO / NKDA বা পুরসভা কর্তৃক অনুমোদিত নকশা।</span></li><li><span class="cl-box"></span><span><b>কমপ্লিশন / অকুপ্যান্সি সার্টিফিকেট (CC/OC):</b> বাড়ি সম্পূর্ণ হলে প্রয়োজনীয়।</span></li><li><span class="cl-box"></span><span><b>WBHIRA / WBRERA রেজিস্ট্রেশন:</b> আবাসন কর্তৃপক্ষের নিবন্ধন নিশ্চিত করুন।</span></li><li><span class="cl-box"></span><span><b>সোসাইটি NOC:</b> প্রয়োজনে দলিল খসড়া করার আগে সংগ্রহ করুন।</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>৪ — সরকারি ফি ও আর্থিক প্রমাণ</span><span class="cl-section-note">GRIPS পোর্টালের মাধ্যমে প্রদেয়</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>ই-অ্যাসেসমেন্ট স্লিপ:</b> wbregistration.gov.in থেকে প্রাপ্ত কোয়েরি নম্বর।</span></li><li><span class="cl-box"></span><span><b>স্ট্যাম্প ডিউটি চালান:</b> GRIPS পোর্টাল থেকে প্রাপ্ত পেমেন্ট রসিদ।</span></li><li><span class="cl-box"></span><span><b>রেজিস্ট্রেশন ফি চালান:</b> GRIPS পোর্টালের পেমেন্ট রসিদ।</span></li><li><span class="cl-box"></span><span><b>TDS রসিদ (Form 26QB):</b> ₹৫০ লক্ষ বা তার বেশি মূল্যের ক্ষেত্রে ১% TDS জমার প্রমাণ।</span></li></ul></div></div><div class="cl-dl-strip" style="margin-top:0.85rem;"><div class="cl-dl-icon">📄</div><div class="cl-dl-text"><strong>২০২৬ সালের পশ্চিমবঙ্গ রেজিস্ট্রেশন চেকলিস্ট (PDF)</strong><p>সব ৫টি বিভাগ, রেজিস্ট্রেশনের দিনের নির্দেশিকা ও মিউটেশন রিমাইন্ডার সহ প্রিন্টযোগ্য কপি।</p></div><a href="#" class="cl-dl-btn">⬇ PDF ডাউনলোড</a></div>`,
+      acc5Html: `<div class="checklist-wrap"><div class="cl-section"><div class="cl-section-head"><span>১ — পরিচয়পত্র ও কেওয়াইসি (KYC)</span><span class="cl-section-note">ক্রেতা · বিক্রেতা · সাক্ষী</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>আধার কার্ড:</b> মূল কপি + প্রতি পক্ষের ২ কপি সেলফ-অ্যাটেস্টেড জেরক্স। ADSR অফিসে বায়োমেট্রিকের জন্য জরুরি।</span></li><li><span class="cl-box"></span><span><b>প্যান কার্ড:</b> মূল কপি + ২ কপি জেরক্স। ₹৫ লক্ষের বেশি লেনদেনে বাধ্যতামূলক।</span></li><li><span class="cl-box"></span><span><b>পাসপোর্ট ছবি:</b> প্রতি পক্ষের ৩ কপি সাম্প্রতিক রঙিন ছবি (সাদা ব্যাকগ্রাউন্ড)।</span></li><li><span class="cl-box"></span><span><b>সাক্ষী:</b> নিজস্ব আধার ও প্যান কার্ড সহ দুজন প্রাপ্তবয়স্ক সাক্ষী।</span></li><li><span class="cl-box"></span><span><b>পাওয়ার অফ অ্যাটর্নি (প্রযোজ্য ক্ষেত্রে):</b> মূল রেজিস্টার্ড পিওএ।</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>২ — সম্পত্তির মালিকানা নথি</span><span class="cl-section-note">দলিল লেখার আগে যাচাই করুন</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>মাদার দলিল:</b> বিগত ৩০ বছরের ধারাবাহিক মালিকানার দলিলের কপি।</span></li><li><span class="cl-box"></span><span><b>খতিয়ান / পর্চা:</b> বাংলারভূমি পোর্টাল থেকে যাচাইকৃত রেকর্ড।</span></li><li><span class="cl-box"></span><span><b>মিউটেশন সার্টিফিকেট:</b> বিক্রেতা সরকারি রেকর্ডে বর্তমান মালিক হিসেবে নথিভুক্ত আছেন কি না।</span></li><li><span class="cl-box"></span><span><b>হালনাগাদ ট্যাক্স রসিদ:</b> পুরসভা বা পঞ্চায়েতের আপ-টু-ডেট ট্যাক্স পেমেন্ট রসিদ।</span></li><li><span class="cl-box"></span><span><b>জমি রূপান্তর সার্টিফিকেট:</b> কৃষিজমি বাস্তুতে রূপান্তরের প্রমাণপত্র (যদি প্রযোজ্য হয়)।</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>৩ — ফ্ল্যাট ও আবাসন সংক্রান্ত নথি</span><span class="cl-section-note">শুধুমাত্র ফ্ল্যাট ও গেটেড কমিউনিটি</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>অনুমোদিত বিল্ডিং প্ল্যান:</b> KMC / HIDCO / NKDA বা পুরসভা কর্তৃক অনুমোদিত নকশা।</span></li><li><span class="cl-box"></span><span><b>কমপ্লিশন / অকুপ্যান্সি সার্টিফিকেট (CC/OC):</b> বাড়ি সম্পূর্ণ হলে প্রয়োজনীয়।</span></li><li><span class="cl-box"></span><span><b>WBHIRA / WBRERA রেজিস্ট্রেশন:</b> আবাসন কর্তৃপক্ষের নিবন্ধন নিশ্চিত করুন।</span></li><li><span class="cl-box"></span><span><b>সোসাইটি NOC:</b> প্রয়োজনে দলিল খসড়া করার আগে সংগ্রহ করুন।</span></li></ul></div><div class="cl-section"><div class="cl-section-head"><span>৪ — সরকারি ফি ও আর্থিক প্রমাণ</span><span class="cl-section-note">GRIPS পোর্টালের মাধ্যমে প্রদেয়</span></div><ul class="cl-list"><li><span class="cl-box"></span><span><b>ই-অ্যাসেসমেন্ট স্লিপ:</b> wbregistration.gov.in থেকে প্রাপ্ত কোয়েরি নম্বর।</span></li><li><span class="cl-box"></span><span><b>স্ট্যাম্প ডিউটি চালান:</b> GRIPS পোর্টাল থেকে প্রাপ্ত পেমেন্ট রসিদ।</span></li><li><span class="cl-box"></span><span><b>রেজিস্ট্রেশন ফি চালান:</b> GRIPS পোর্টালের পেমেন্ট রসিদ।</span></li><li><span class="cl-box"></span><span><b>TDS রসিদ (Form 26QB):</b> সম্পত্তির মূল্য বা স্ট্যাম্প ডিউটি মূল্য ₹৫০ লক্ষ বা তার বেশি হলে ১% TDS (ধারা 194-IA, আয়কর আইন, ১৯৬১ / ধারা 393(1), আয়কর আইন, ২০২৫) কেটে মাস শেষের ৩০ দিনের মধ্যে জমা দেওয়ার প্রমাণ (বিধি 30(2A))।</span></li></ul></div></div>`,
       hidcoAccTitle: '🏛️ নিউ টাউন (রাজারহাট) HIDCO/NKDA ট্রান্সফার ফি ও লিজহোল্ড নিয়মাবলী',
       hidcoWarningHead: '⚠️ নিউ টাউনের ক্রেতাদের জন্য জরুরি তথ্য',
       hidcoWhyDiff: '<strong>কেন এটি ভিন্ন?</strong> WBHIDCO নিউ টাউনের প্লটগুলি মূলত <strong>৯৯ বছরের লিজহোল্ড</strong> ভিত্তিতে বরাদ্দ করেছিল। প্রতিবার লিজহোল্ড সম্পত্তি হাতবদল হলে স্ট্যাম্প ডিউটি ও রেজিস্ট্রেশনের পাশাপাশি HIDCO ও NKDA-এর অনুমোদন ও অতিরিক্ত ফি প্রযোজ্য হয়।',
@@ -216,7 +216,7 @@
         hasSurcharge: false, surchargeRate: 0, surchargeAmt: 0,
         hasGenderRebate: false, rebateRate: 0, rebateAmt: 0,
         totalDuty: 0, effectiveDutyRate: 0,
-        regFee: 0, regRateLabel: '1.1%',
+        regFee: 0, regRateLabel: '1%',
         totalPayable: 0, breakdown: []
       };
     }
@@ -232,7 +232,7 @@
     let rebateAmt = 0;
     let totalDuty = 0;
     let regFee = 0;
-    let regRateLabel = '1.1%';
+    let regRateLabel = '1%';
 
     if (isPOA) {
       baseRate = 0;
@@ -252,18 +252,18 @@
       hasGenderRebate = false;
       rebateAmt = 0;
       totalDuty = baseDuty;
-      regFee = Math.ceil(val * 0.011);
-      regRateLabel = '1.1%';
+      regFee = Math.ceil(val * 0.01);
+      regRateLabel = '1%';
     } else {
       baseRate = zone === 'urban' ? 0.06 : 0.05;
       baseDuty = Math.ceil(val * baseRate);
       hasSurcharge = val > WB_RATES.SURCHARGE.threshold;
       surchargeAmt = hasSurcharge ? Math.ceil(val * WB_RATES.SURCHARGE.rate) : 0;
-      hasGenderRebate = (buyerGender === 'female' || buyerGender === 'joint');
-      rebateAmt = hasGenderRebate ? Math.ceil(val * WB_RATES.GENDER_REBATE[buyerGender]) : 0;
-      totalDuty = Math.max(0, baseDuty + surchargeAmt - rebateAmt);
+      hasGenderRebate = false;
+      rebateAmt = 0;
+      totalDuty = Math.max(0, baseDuty + surchargeAmt);
       regFee = Math.ceil(val * WB_RATES.REGISTRATION_FEE.standardRate);
-      regRateLabel = '1.1%';
+      regRateLabel = '1%';
     }
 
     const effectiveDutyRate = val > 0 ? (totalDuty / val) * 100 : 0;
@@ -306,7 +306,7 @@
     'resultLabel', 'breakdownTitle', 'brBaseStamp', 'brSurcharge', 'brTotalDuty', 'brRegFee', 'brTotal',
     'copyBtn', 'shareBtn', 'resetBtn', 'leadTitle', 'leadDesc',
     'acc1Title', 'acc2Title', 'acc3Title', 'acc4Title', 'acc5Title', 'acc1Note',
-    'labelGender', 'genderMale', 'genderFemale', 'genderJoint', 'genderRebateTag', 'genderRebateText', 'brGenderRebate'
+    'labelGender', 'genderMale', 'genderJoint', 'genderPlainNote'
   ];
 
   const HTML_IDS = [
@@ -398,14 +398,10 @@
 
   function setGender(gen) {
     currentGender = gen;
-    ['male', 'female', 'joint'].forEach(v => {
+    ['male', 'joint'].forEach(v => {
       const btn = g('btn-' + v);
       if (btn) btn.classList.toggle('active', v === gen);
     });
-
-    const hasRebate = (gen === 'female' || gen === 'joint');
-    const rebateNote = g('genderRebateNote');
-    if (rebateNote) rebateNote.classList.toggle('visible', hasRebate);
   }
 
   function setZone(z) {
@@ -669,7 +665,7 @@
 
     // 2. Initialize WhatsApp Lead Capture Sidebar
     if (typeof window.initSidebarListeners === 'function') {
-      window.initSidebarListeners('West Bengal', '919752623983');
+      window.initSidebarListeners('West Bengal');
     }
 
     // 3. Setup property value enter key listener

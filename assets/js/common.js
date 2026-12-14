@@ -84,24 +84,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/**
- * Dynamically updates verified date stamps on the page
- */
-(function setVerifiedDate() {
-  const now = new Date();
-  const day = now.getDate();
-  const months = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
-  ];
-  const formatted = `${day} ${months[now.getMonth()]} ${now.getFullYear()}`;
-
-  const el = document.getElementById('verifiedDate');
-  if (el) el.textContent = formatted;
-
-  const ds = document.getElementById('disclaimerDateSpan');
-  if (ds) ds.textContent = `(as of ${formatted})`;
-})();
 
 /**
  * Formats a numeric value into standard Indian Rupee notation (₹ xx,xx,xxx)
@@ -232,6 +214,12 @@ function executeShare(sharePayload, fallbackUrl) {
  * @param {string} waNumber - WhatsApp destination number
  */
 function initSidebarListeners(stateName, waNumber) {
+  if (!waNumber && typeof window !== 'undefined' && window.REGIONAL_CONTACTS) {
+    var key = String(stateName || '').toLowerCase().replace(/\s+/g, '-');
+    if (window.REGIONAL_CONTACTS[key]) {
+      waNumber = window.REGIONAL_CONTACTS[key].whatsappE164;
+    }
+  }
   ['sbName', 'sbPhone', 'sbLocality'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -312,16 +300,19 @@ if (typeof window.switchLang !== 'function') {
 
     // Dedicated translation route check for West Bengal guides
     const path = window.location.pathname;
-    if (lang === 'bn' && path.includes('/guides/west-bengal-stamp-duty-guide.html')) {
+    if (lang === 'bn' && path.includes('/blogs/west-bengal-stamp-duty-registration-charges-2026/')) {
       window.location.href = '/guides/west-bengal-stamp-duty-guide-bn.html';
     } else if (lang === 'en' && path.includes('/guides/west-bengal-stamp-duty-guide-bn.html')) {
-      window.location.href = '/guides/west-bengal-stamp-duty-guide.html';
+      window.location.href = '/blogs/west-bengal-stamp-duty-registration-charges-2026/';
     }
   };
 }
 
-// Auto-restore saved language state on non-calculator pages
+// Auto-restore saved language state on non-calculator pages & hydrate regional WhatsApp links
 document.addEventListener('DOMContentLoaded', function () {
+  if (typeof window.hydrateRegionalContacts === 'function') {
+    window.hydrateRegionalContacts();
+  }
   try {
     const saved = localStorage.getItem('wb_lang') || localStorage.getItem('stampduty_lang');
     if (saved && typeof window.switchLang === 'function') {

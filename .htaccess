@@ -12,6 +12,20 @@ RewriteRule ^(.*)$ https://stampdutycalc.in/$1 [L,R=301]
 # 301 Redirect /west-bengal or /west-bengal/ to canonical root /
 RewriteRule ^west-bengal/?$ https://stampdutycalc.in/ [L,R=301]
 
+# 301 Redirects for consolidated /guides/ -> /blogs/ and moved Delhi article
+RewriteRule ^guides/?$ https://stampdutycalc.in/blogs/ [L,R=301]
+RewriteRule ^guides/index\.html$ https://stampdutycalc.in/blogs/ [L,R=301]
+RewriteRule ^guides/west-bengal-stamp-duty-guide\.html$ https://stampdutycalc.in/blogs/west-bengal-stamp-duty-registration-charges-2026/ [L,R=301]
+RewriteRule ^guides/stamp-duty-calculation-kolkata\.html$ https://stampdutycalc.in/blogs/kolkata-stamp-duty-2026/ [L,R=301]
+RewriteRule ^guides/circle-rates-west-bengal\.html$ https://stampdutycalc.in/blogs/west-bengal-circle-rates-guide/ [L,R=301]
+RewriteRule ^guides/igr-west-bengal-portal-tutorial\.html$ https://stampdutycalc.in/blogs/igr-west-bengal-portal-tutorial/ [L,R=301]
+RewriteRule ^guides/west-bengal-land-market-value-guide\.html$ https://stampdutycalc.in/blogs/west-bengal-land-market-value-guide/ [L,R=301]
+RewriteRule ^delhi/circle-rate-vs-transaction-value-delhi-2026/?$ https://stampdutycalc.in/blogs/circle-rate-vs-transaction-value-delhi-2026/ [L,R=301]
+RewriteRule ^blogs/maharashtra-stamp-duty-calculator-2026/?$ https://stampdutycalc.in/blogs/maharashtra-stamp-duty-guide-2026/ [L,R=301]
+RewriteRule ^blogs/stamp-duty-pune-thane-navi-mumbai-2026/?$ https://stampdutycalc.in/blogs/maharashtra-stamp-duty-guide-2026/ [L,R=301]
+RewriteRule ^blogs/thane-stamp-duty-registration-guide-2026/?$ https://stampdutycalc.in/blogs/maharashtra-stamp-duty-guide-2026/ [L,R=301]
+RewriteRule ^blogs/maharashtra-stamp-duty-registration-charges-2026/?$ https://stampdutycalc.in/blogs/maharashtra-stamp-duty-guide-2026/ [L,R=301]
+
 # 410 Gone for Permanently Removed Jurisdictions (Chennai & Bengaluru)
 RewriteRule ^(chennai|bangalore)(/.*)?$ - [G,L,NC]
 

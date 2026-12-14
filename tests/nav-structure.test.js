@@ -13,13 +13,13 @@ const pages = [
   { file: 'disclaimer.html', name: 'Disclaimer (Static)', activeUrl: null },
   { file: 'privacy-policy.html', name: 'Privacy Policy (Static)', activeUrl: null },
   { file: 'terms.html', name: 'Terms of Use (Static)', activeUrl: null },
-  { file: 'guides/index.html', name: 'Guides Hub', activeUrl: null },
-  { file: 'guides/west-bengal-stamp-duty-guide.html', name: 'WB Guide', activeUrl: '/' },
-  { file: 'guides/stamp-duty-calculation-kolkata.html', name: 'Kolkata Flat Guide', activeUrl: '/' },
-  { file: 'guides/circle-rates-west-bengal.html', name: 'Circle Rate Guide', activeUrl: '/' },
+  { file: 'blogs/west-bengal-circle-rates-guide/index.html', name: 'WB Circle Rates Blog', activeUrl: '/blogs/' },
+  { file: 'blogs/circle-rate-vs-transaction-value-delhi-2026/index.html', name: 'Delhi Circle Rate Blog', activeUrl: '/blogs/' },
   { file: 'guides/mutation-west-bengal.html', name: 'Mutation Guide', activeUrl: '/' },
   { file: 'guides/property-registration-documents.html', name: 'Documents Guide', activeUrl: '/' },
-  { file: 'guides/west-bengal-stamp-duty-guide-bn.html', name: 'Bengali Guide', activeUrl: '/' }
+  { file: 'guides/west-bengal-stamp-duty-guide-bn.html', name: 'Bengali Guide', activeUrl: '/' },
+  { file: 'maharashtra/maharashtra-stamp-duty-guide-2026/index.html', name: 'Maharashtra Stamp Duty Guide 2026', activeUrl: '/maharashtra/' },
+  { file: 'maharashtra/thane-stamp-duty-registration-guide-2026/index.html', name: 'Thane Stamp Duty Guide 2026', activeUrl: '/maharashtra/' }
 ];
 
 const expectedLinks = [
@@ -137,11 +137,20 @@ for (const p of pages) {
     }
   }
 
-  // 5c. Check common language selector (lang-toggle)
-  if (!html.includes('class="lang-toggle"') || !html.includes('class="lang-btn')) {
-    console.error(`✗ FAIL: ${p.file} missing language toggle component in header`);
-    totalFailed++;
-    continue;
+  // 5c. Check language selector (lang-toggle): only allowed on pages with a full translation
+  const hasTranslation = p.file === 'index.html' || p.file === 'guides/west-bengal-stamp-duty-guide-bn.html';
+  if (hasTranslation) {
+    if (!html.includes('class="lang-toggle"') || !html.includes('class="lang-btn')) {
+      console.error(`✗ FAIL: ${p.file} missing language toggle component in header`);
+      totalFailed++;
+      continue;
+    }
+  } else {
+    if (html.includes('class="lang-toggle"')) {
+      console.error(`✗ FAIL: ${p.file} unexpectedly has lang-toggle without a translated page`);
+      totalFailed++;
+      continue;
+    }
   }
 
   // 5d. Check common Calculate Now button (header-cta)
@@ -155,8 +164,8 @@ for (const p of pages) {
   totalPassed++;
 }
 
-// 6. Verify CSS rules in style.css
-const cssContent = fs.readFileSync(path.join(rootDir, 'style.css'), 'utf8');
+// 6. Verify CSS rules in assets/css/style.css
+const cssContent = fs.readFileSync(path.join(rootDir, 'assets', 'css', 'style.css'), 'utf8');
 const requiredCssSelectors = [
   '.nav-state-bar',
   '.nav-state-link',

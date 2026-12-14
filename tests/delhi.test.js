@@ -25,6 +25,7 @@ function runDelhiTests() {
     // Note: includes ₹100 standard Sub-Registrar pasting fee
     assert.strictEqual(res.totalStatutoryOutgo, 600100, 'Total Outgo = ₹6,00,100 (matches PDF ₹6.00 Lakh model + ₹100 fee)');
     assert.strictEqual(res.femaleRebateSavings, 200000, 'Female buyer saves ₹2,00,000 compared to male purchaser');
+    assert.strictEqual(res.breakdown.reduce((s, r) => s + (r.label.startsWith('Total Stamp Duty') ? 0 : r.amount), 0), 600100, 'Sole Female breakdown items sum to ₹6,00,100');
     console.log('✓ Test 1A Passed: Delhi ₹1 Cr Sole Female matches PDF (5% duty + 1% reg)');
   }
 
@@ -42,6 +43,7 @@ function runDelhiTests() {
     assert.strictEqual(res.totalStampDuty, 600000, 'Total Stamp Duty = ₹6,00,000 (6%)');
     assert.strictEqual(res.registrationFee, 100000, '1% Registration Fee = ₹1,00,000');
     assert.strictEqual(res.totalStatutoryOutgo, 700100, 'Total Outgo = ₹7,00,100 (matches PDF ₹7.00 Lakh model + ₹100 fee)');
+    assert.strictEqual(res.breakdown.reduce((s, r) => s + (r.label.startsWith('Total Stamp Duty') ? 0 : r.amount), 0), 700100, 'Joint breakdown items sum to ₹7,00,100');
     console.log('✓ Test 1B Passed: Delhi ₹1 Cr Joint (Husband & Wife) matches PDF (6% duty + 1% reg)');
   }
 
@@ -59,6 +61,7 @@ function runDelhiTests() {
     assert.strictEqual(res.totalStampDuty, 700000, 'Total Stamp Duty = ₹7,00,000 (7%)');
     assert.strictEqual(res.registrationFee, 100000, '1% Registration Fee = ₹1,00,000');
     assert.strictEqual(res.totalStatutoryOutgo, 800100, 'Total Outgo = ₹8,00,100 (matches PDF ₹8.00 Lakh model + ₹100 fee)');
+    assert.strictEqual(res.breakdown.reduce((s, r) => s + (r.label.startsWith('Total Stamp Duty') ? 0 : r.amount), 0), 800100, 'Sole Male breakdown items sum to ₹8,00,100');
     assert.strictEqual(res.tdsApplicable, true, 'TDS must apply for >= ₹50L');
     assert.strictEqual(res.tdsAmount, 100000, '1% TDS = ₹1,00,000');
     console.log('✓ Test 1C Passed: Delhi ₹1 Cr Sole Male matches PDF (7% duty + 1% reg)');

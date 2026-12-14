@@ -1058,6 +1058,7 @@ select:focus {
   justify-content: center;
   gap: 0.5rem;
   letter-spacing: 0.01em;
+  margin-top: 1rem;
   transition: all var(--transition-fast);
   box-shadow: 0 4px 16px rgba(13, 40, 32, 0.28);
   position: relative;
@@ -2400,7 +2401,7 @@ footer a:hover {
    ------------------------------------------------------------------------------ */
 .ad-slot-wrap {
   width: 100%;
-  margin: 0.95rem 0;
+  margin: 1.25rem 0;
   text-align: center;
 }
 
@@ -3740,4 +3741,110 @@ body.lang-hi .result-label {
   color: #166534;
   font-size: 0.88rem;
   display: none;
+}
+
+
+/* Shared Embedded Regional & City Calculator Widgets */
+.widget-calc-card {
+  background: var(--cream, #f9f7f2);
+  border: 1px solid var(--border, #e2ddd2);
+  border-left: 4px solid var(--forest, #1b4332);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.widget-calc-card h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: var(--forest, #1b4332);
+}
+
+.widget-calc-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.widget-calc-form label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.widget-calc-form select,
+.widget-calc-form input {
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--border, #ccc);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.widget-calc-btn {
+  background: var(--forest, #1b4332);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.widget-calc-out {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border, #e2ddd2);
+  font-size: 0.92rem;
+}
+
+.widget-calc-out p {
+  margin: 0.25rem 0;
+}
+
+.widget-calc-out .widget-calc-total {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  color: var(--forest, #1b4332);
+}
+
+.widget-calc-out small {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--muted, #555);
+}
+
+/* Homepage & State Hub Link Grids */
+.city-hub-section {
+  max-width: 1120px;
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border, #e2ddd2);
+  border-radius: 10px;
+}
+
+.city-hub-section h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: var(--forest, #1b4332);
+}
+
+.city-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.city-hub-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  background: var(--cream, #f9f7f2);
+  border: 1px solid var(--border, #e2ddd2);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink, #1f2937);
+  font-weight: 600;
 }
